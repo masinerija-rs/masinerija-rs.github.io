@@ -1,12 +1,12 @@
-baseURL = 'https://masinerija-org.github.io/'
+baseURL = 'https://masinerija-rs.github.io/'
 languageCode = 'en-us'
 title = 'MACHINERY - Data Science Community'
 theme = 'machinery'
 
 # Set this to your repo name if deploying to https://USERNAME.github.io/REPO_NAME/
-# Leave empty for user/organization site (e.g. https://masinerija-org.github.io/)
+# Leave empty for user/organization site (e.g. https://masinerija-rs.github.io/)
 # Example: relativeURLs = true and uncomment the line below if using a project page
-# baseURL = 'https://masinerija-org.github.io/REPO_NAME/'
+# baseURL = 'https://masinerija-rs.github.io/REPO_NAME/'
 
 [params]
   description = 'MAŠINERIJA (MACHINERY, МАШИНЕРИЈА) is an organisation of professionals in Data Science, Analytics, and Engineering, ML, AI, and MLOps, in Serbia.'

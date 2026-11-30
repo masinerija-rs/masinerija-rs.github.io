@@ -2,6 +2,17 @@
 
 Hugo static site for the MACHINERY Data Science community.
 
+**Live site:** https://masinerija-rs.github.io/
+
+## Repositories
+
+- **`origin`** — https://github.com/masinerija-rs/masinerija-rs.github.io — the repository the live site is published from. Push here to deploy.
+- **`upstream`** — https://github.com/masinerija-org/official_website — the original repository this site was cloned from. Pull from it to bring in colleagues' changes:
+
+  ```bash
+  git pull upstream main
+  ```
+
 ## Project Structure
 
 ```
@@ -24,8 +35,7 @@ Hugo static site for the MACHINERY Data Science community.
 │   └── images/
 │       ├── events/             # Event cover images
 │       └── organizers/         # Organizer profile photos
-├── .github/workflows/hugo.yml  # GitHub Actions deployment
-└── hugo-preview.html           # Standalone browser preview
+└── .github/workflows/hugo.yml  # GitHub Actions deployment
 ```
 
 ## Local Development
@@ -48,8 +58,8 @@ Visit http://localhost:1313
 4. Push to `main` branch — the workflow at `.github/workflows/hugo.yml` builds and deploys automatically
 
 The workflow uses `${{ steps.pages.outputs.base_url }}` so it works for both:
-- User/org sites: `https://masinerija-org.github.io/`
-- Project sites: `https://masinerija-org.github.io/REPO_NAME/`
+- User/org sites: `https://masinerija-rs.github.io/` (this site — repo `masinerija-rs/masinerija-rs.github.io`)
+- Project sites: `https://masinerija-rs.github.io/REPO_NAME/`
 
 ### Option 2: Manual
 
@@ -60,7 +70,7 @@ hugo --minify
 
 ## Verified Links
 
-✅ GitHub: https://github.com/masinerija-org  
+✅ GitHub: https://github.com/masinerija-rs  
 ✅ LinkedIn: https://www.linkedin.com/company/machineryorg/  
 ✅ All 6 organizer LinkedIn profiles  
 ✅ All 23 event pages with cover images  
