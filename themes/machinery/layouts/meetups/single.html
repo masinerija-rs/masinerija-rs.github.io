@@ -91,7 +91,7 @@
     <div class="event-detail-meta">
         <span>{{ .Date.Format "Jan 2, 2006" }}</span>
         <span>{{ .Params.venue_name }}, {{ .Params.venue_city }}</span>
-        <span>{{ .Params.going_count }} attendees</span>
+        {{ with .Params.going_count }}<span>{{ . }} attendees</span>{{ end }}
     </div>
     
     <div class="event-detail-description">

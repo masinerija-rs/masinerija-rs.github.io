@@ -2,6 +2,7 @@ baseURL = 'https://masinerija.org/'
 languageCode = 'en-us'
 title = 'MACHINERY - Data Science Community'
 theme = 'machinery'
+buildFuture = true  # publish upcoming (future-dated) events
 
 # Set this to your repo name if deploying to https://USERNAME.github.io/REPO_NAME/
 # Leave empty for user/organization site (e.g. https://masinerija-rs.github.io/)
