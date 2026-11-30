@@ -2,7 +2,7 @@
 
 Hugo static site for the MACHINERY Data Science community.
 
-**Live site:** https://masinerija-rs.github.io/
+**Live site:** https://masinerija.org/ (custom domain; `https://masinerija-rs.github.io/` redirects here)
 
 ## Repositories
 

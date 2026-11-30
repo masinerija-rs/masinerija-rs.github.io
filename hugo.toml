@@ -1,4 +1,4 @@
-baseURL = 'https://masinerija-rs.github.io/'
+baseURL = 'https://masinerija.org/'
 languageCode = 'en-us'
 title = 'MACHINERY - Data Science Community'
 theme = 'machinery'
