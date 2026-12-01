@@ -1,0 +1,18 @@
+{{ define "head" }}{{ partial "report-head.html" . }}{{ end }}
+
+{{ define "main" }}
+<div class="rp rp-index">
+    <h1>{{ .Title }}</h1>
+    {{ with .Content }}<p>{{ . | plainify }}</p>{{ end }}
+    {{ range .Sections.ByDate.Reverse }}
+    <a class="rp-card" href="{{ .RelPermalink }}">
+        <div>
+            <div class="rp-kicker">Research report</div>
+            <h2>{{ .Title }}</h2>
+            <p>{{ .Params.byline }}</p>
+        </div>
+        <span class="rp-btn primary">Read <span aria-hidden="true">→</span></span>
+    </a>
+    {{ end }}
+</div>
+{{ end }}

@@ -1,0 +1,124 @@
+{{ define "head" }}{{ partial "report-head.html" . }}{{ end }}
+
+{{ define "main" }}
+{{ $report := .Parent }}
+{{ $chapters := $report.Pages.ByWeight }}
+{{ $total := len $chapters }}
+{{ $idx := 0 }}
+{{ range $i, $p := $chapters }}{{ if eq $p.RelPermalink $.RelPermalink }}{{ $idx = $i }}{{ end }}{{ end }}
+{{ $page := . }}
+
+<div class="rp-progress" aria-hidden="true"><span></span></div>
+
+<div class="rp rp-chapter">
+    <nav class="rp-crumbs">
+        <a href="{{ "research/" | relURL }}">Research</a><span>/</span><a href="{{ $report.RelPermalink }}">{{ $report.Title }}</a>
+    </nav>
+
+    <div class="rp-layout">
+        <aside class="rp-side" aria-label="In this chapter">
+            <a class="rp-side-back" href="{{ $report.RelPermalink }}#contents">← Full contents</a>
+            <div class="rp-kicker">Chapter {{ .Params.chapter }} of {{ $total }}</div>
+            <div class="rp-side-title">{{ .Title }}</div>
+            <ol class="rp-side-toc">
+                {{ range .Params.sections }}
+                <li><a href="#{{ .id }}" data-spy="{{ .id }}">{{ .title }}</a></li>
+                {{ end }}
+            </ol>
+            <div class="rp-side-jump">
+                <label class="rp-kicker" for="rp-jump">Go to chapter</label>
+                <select id="rp-jump" data-jump>
+                    {{ range $chapters }}
+                    <option value="{{ .RelPermalink }}" {{ if eq .RelPermalink $page.RelPermalink }}selected{{ end }}>{{ .Params.chapter }}. {{ .Title }}</option>
+                    {{ end }}
+                </select>
+            </div>
+        </aside>
+
+        <article class="rp-article">
+            <div class="rp-ch-head">
+                <div class="rp-kicker">Chapter {{ .Params.chapter }} of {{ $total }}</div>
+                <h1 class="rp-ch-title" id="{{ .Params.anchor }}"><span class="rp-ch-num">{{ .Params.chapter }}</span> · {{ .Title }}</h1>
+            </div>
+
+            <div class="rp-mobile">
+                <details>
+                    <summary>In this chapter · {{ len .Params.sections }} sections</summary>
+                    <ol>
+                        {{ range .Params.sections }}
+                        <li><a href="#{{ .id }}">{{ .title }}</a></li>
+                        {{ end }}
+                    </ol>
+                </details>
+                <div class="rp-mobile-jump">
+                    <select data-jump aria-label="Go to chapter">
+                        {{ range $chapters }}
+                        <option value="{{ .RelPermalink }}" {{ if eq .RelPermalink $page.RelPermalink }}selected{{ end }}>{{ .Params.chapter }}. {{ .Title }}</option>
+                        {{ end }}
+                    </select>
+                </div>
+            </div>
+
+            <div class="rp-body">
+                {{ .Content }}
+            </div>
+
+            <nav class="rp-pager" aria-label="Chapters">
+                {{ if gt $idx 0 }}{{ with index $chapters (sub $idx 1) }}
+                <a class="prev" href="{{ .RelPermalink }}"><small>← Previous · Chapter {{ .Params.chapter }}</small><strong>{{ .Title }}</strong></a>
+                {{ end }}{{ end }}
+                {{ if lt (add $idx 1) $total }}{{ with index $chapters (add $idx 1) }}
+                <a class="next" href="{{ .RelPermalink }}"><small>Next · Chapter {{ .Params.chapter }} →</small><strong>{{ .Title }}</strong></a>
+                {{ end }}{{ else }}
+                <a class="next" href="{{ $report.RelPermalink }}#contents"><small>End of report →</small><strong>Back to contents</strong></a>
+                {{ end }}
+            </nav>
+        </article>
+    </div>
+</div>
+
+<script>
+(function () {
+    // Reading progress
+    var bar = document.querySelector('.rp-progress span');
+    var body = document.querySelector('.rp-body');
+    function progress() {
+        var r = body.getBoundingClientRect();
+        var total = r.height - window.innerHeight * 0.6;
+        var done = Math.min(Math.max(-r.top + window.innerHeight * 0.3, 0), total);
+        bar.style.width = (total > 0 ? (done / total) * 100 : 0) + '%';
+    }
+    window.addEventListener('scroll', progress, { passive: true });
+    window.addEventListener('resize', progress);
+    progress();
+
+    // Highlight the section being read
+    var links = {};
+    document.querySelectorAll('[data-spy]').forEach(function (a) { links[a.getAttribute('data-spy')] = a; });
+    var heads = Array.prototype.slice.call(document.querySelectorAll('.rp-body h3[id]'));
+    var current = null;
+    function spy() {
+        var offset = 160, active = heads.length ? heads[0] : null;
+        heads.forEach(function (h) { if (h.getBoundingClientRect().top - offset <= 0) active = h; });
+        if (active && active !== current) {
+            if (current && links[current.id]) links[current.id].classList.remove('active');
+            current = active;
+            var a = links[active.id];
+            if (a) {
+                a.classList.add('active');
+                var side = document.querySelector('.rp-side');
+                var ar = a.getBoundingClientRect(), sr = side.getBoundingClientRect();
+                if (ar.top < sr.top || ar.bottom > sr.bottom) side.scrollTop += ar.top - sr.top - sr.height / 3;
+            }
+        }
+    }
+    window.addEventListener('scroll', spy, { passive: true });
+    spy();
+
+    // Chapter jump menus
+    document.querySelectorAll('[data-jump]').forEach(function (s) {
+        s.addEventListener('change', function () { window.location.href = s.value; });
+    });
+})();
+</script>
+{{ end }}

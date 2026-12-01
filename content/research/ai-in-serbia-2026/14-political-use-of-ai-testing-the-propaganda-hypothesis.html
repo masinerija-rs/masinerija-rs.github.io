@@ -1,0 +1,1191 @@
+{
+  "title": "Political use of AI: testing the propaganda hypothesis",
+  "heading": "14 · Political use of AI: testing the propaganda hypothesis",
+  "chapter": 14,
+  "weight": 14,
+  "anchor": "political-use-of-ai-testing-the-propaganda-hypothesis",
+  "sections": [
+    {
+      "id": "definition-and-method",
+      "title": "Definition and method"
+    },
+    {
+      "id": "statement-corpus",
+      "title": "Statement corpus"
+    },
+    {
+      "id": "timing",
+      "title": "Timing"
+    },
+    {
+      "id": "prestige-signalling",
+      "title": "Prestige signalling"
+    },
+    {
+      "id": "personalisation",
+      "title": "Personalisation"
+    },
+    {
+      "id": "spectacle-and-substitution",
+      "title": "Spectacle and substitution"
+    },
+    {
+      "id": "instruments-of-control-cross-reference-ch.-9",
+      "title": "Instruments of control (cross-reference ch. 9)"
+    },
+    {
+      "id": "counter-indicators",
+      "title": "Counter-indicators"
+    },
+    {
+      "id": "interim-assessment",
+      "title": "Interim assessment"
+    },
+    {
+      "id": "verdict",
+      "title": "Verdict"
+    },
+    {
+      "id": "sources-12",
+      "title": "Sources"
+    }
+  ]
+}
+
+<p>This chapter tests whether SNS governments used AI chiefly for legitimation; official AI talk rose sharply after 2022 and peaked in February–March 2026, while delivery lagged. The rise was broad-based across officials; Aleksandar Vučić dominated the February–March 2026 peak, with ranking claims and robot and "sovereign AI" spectacles. Formal pre-election windows show no clustering, and real but modest capability was delivered.</p>
+<h3 id="definition-and-method">Definition and method</h3>
+<p>Per the editor's definition, AI is a political instrument when used primarily to legitimate the government rather than to build capability. Six indicators are tested: announcement inflation (chapter 15), prestige signalling, personalisation, timing, spectacle and substitution, and instruments of control (chapter 9). Counter-indicators are delivered capability, independent recognition, competitive allocation and measurable adoption. The indicators carry no pre-set thresholds or weights, four of them (prestige, personalisation, timing, spectacle) draw on the same statement corpus, and there is no comparator government, so the verdict is a judgement, not a score (inference). Indicator 6 mostly concerns tools that are not AI proper (chapter 9).</p>
+<p>The two hypotheses predict different traces. Under capability building, achievement claims should catch up with promises, rankings should be cited with their weaknesses, and credit should go to institutions. Under legitimation, promises and prestige should outrun delivery, credit should flow to the leader, and AI talk should track political need.</p>
+<p>The theoretical anchor is the "informational autocrat", who manufactures an image of competence rather than ruling by fear (<a href="https://www.aeaweb.org/articles?id=10.1257/jep.33.4.100">Guriev &amp; Treisman 2019</a>). Competitive authoritarian regimes keep real but unfair contests (<a href="https://www.journalofdemocracy.org/articles/elections-without-democracy-the-rise-of-competitive-authoritarianism/">Levitsky &amp; Way 2002</a>). Bieber places Serbia among Western Balkan regimes that sustain power through polarisation, manufactured crises and state capture (<a href="https://link.springer.com/book/10.1007/978-3-030-22149-2">Bieber 2020</a>).</p>
+<p>External ratings fit that frame. Freedom House rated Serbia Partly Free, 56/100, in 2025 (<a href="https://freedomhouse.org/country/serbia/freedom-world/2025">FH 2025</a>). Nations in Transit classed it a hybrid regime at 3.61/7, citing media capture and an uneven 2023 vote (<a href="https://freedomhouse.org/country/serbia/nations-transit/2024">NIT 2024</a>).</p>
+<p>Technology narratives can work as "sociotechnical imaginaries", shared visions of desirable futures that also organise power (<a href="https://press.uchicago.edu/ucp/books/book/chicago/D/bo20836025.html">Jasanoff &amp; Kim 2015</a>). In industry usage, "sovereign AI" means nations running AI on national infrastructure (<a href="https://blogs.nvidia.com/blog/what-is-sovereign-ai/">NVIDIA</a>). AI surveillance diffused globally, with Huawei supplying at least 50 countries and a Belgrade project cited as a case (<a href="https://carnegieendowment.org/research/2019/09/the-global-expansion-of-ai-surveillance">Carnegie 2019</a>).</p>
+<p><strong>What I did.</strong> First, I built a corpus of dated official AI statements from government, presidential, agency and media pages, 2017 to 9 November 2026. Every row links to a page I opened.</p>
+<p>Second, I described the corpus in Python (python3 -I) and ran timing tests. Third, I checked ranking claims against the index reports themselves. Finally, I coded credit attribution, spectacle and counter-evidence qualitatively.</p>
+<p><strong>Coding.</strong> The unit is a claim: one speech can yield several rows. An "event" is one speaker on one day, used as a robustness unit. Types are promise, achievement claim, ranking or prestige claim, and vision; a fifth code, "other", covers three statements about AI in politics, two of them about AI misuse.</p>
+<p>"Quantified" means the claim carries a number other than a date. "Venue" is international when the claim was made abroad or at an international forum. Dates are publication dates of the first report found; the Brnabić rows of 20 January 2024 date her Saturday-evening presentation, reported by Kurir that day and by Tanjug on 22 January.</p>
+<p><strong>Limits.</strong> The search budget shared by all report agents was exhausted mid-collection, and the hourly fetch quota then ran out. I therefore supplemented searches with N1's "veštačka inteligencija" tag listing as a secondary sampling frame (<a href="https://n1info.rs/tag/vestacka-inteligencija/10/">N1 tag, p.10</a>).</p>
+<p>The corpus is a convenience sample: search engines favour recent pages, and outlet mix is uneven. I coded alone, so no inter-coder reliability is reported.</p>
+<p>Pro-government outlets (Tanjug, Kurir, Novosti, Telegraf) and independent ones (N1, Vreme, Danas, RSE) both feed the corpus. This limits, but does not remove, outlet bias.</p>
+<h3 id="statement-corpus">Statement corpus</h3>
+<p>The corpus holds 152 claims from 82 events by 12 speakers, linked to 100 distinct pages (file statement_corpus.csv). Just over half the claims (53%) are quantified. Two thirds (68%) were made to domestic audiences.</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 22%" />
+<col style="width: 12%" />
+<col style="width: 11%" />
+<col style="width: 23%" />
+<col style="width: 31%" />
+</colgroup>
+<thead>
+<tr>
+<th>Year</th>
+<th>Claims</th>
+<th>Events</th>
+<th>Quantified share</th>
+<th>Vučić share of claims</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2017</td>
+<td>0</td>
+<td>0</td>
+<td>n/a</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>2018</td>
+<td>1</td>
+<td>1</td>
+<td>0.00</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>2019</td>
+<td>7</td>
+<td>4</td>
+<td>0.43</td>
+<td>0.14</td>
+</tr>
+<tr>
+<td>2020</td>
+<td>6</td>
+<td>2</td>
+<td>0.50</td>
+<td>0.67</td>
+</tr>
+<tr>
+<td>2021</td>
+<td>10</td>
+<td>6</td>
+<td>0.60</td>
+<td>0.40</td>
+</tr>
+<tr>
+<td>2022</td>
+<td>7</td>
+<td>5</td>
+<td>0.57</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>2023</td>
+<td>12</td>
+<td>6</td>
+<td>0.58</td>
+<td>0.17</td>
+</tr>
+<tr>
+<td>2024</td>
+<td>27</td>
+<td>17</td>
+<td>0.41</td>
+<td>0.19</td>
+</tr>
+<tr>
+<td>2025</td>
+<td>17</td>
+<td>13</td>
+<td>0.65</td>
+<td>0.12</td>
+</tr>
+<tr>
+<td>2026 (to 9 Nov)</td>
+<td>65</td>
+<td>28</td>
+<td>0.54</td>
+<td>0.57</td>
+</tr>
+<tr>
+<td>Total</td>
+<td>152</td>
+<td>82</td>
+<td>0.53</td>
+<td>0.36</td>
+</tr>
+</tbody>
+</table></div>
+<p>No 2017 AI statement surfaced. Brnabić's 2017 programme was read as a "digital" exposé (<a href="https://www.danas.rs/dijalog/redakcijski-komentar/digitalni-ekspoze/">Danas 2017</a>).</p>
+<p>Her December 2017 IT speeches cited blockchain, not AI (<a href="https://n1info.rs/magazin/scitech/a352457-Sednica-Saveta-za-inovaciono-preduzetnistvo-i-informacione-tehnologije/">N1, Dec 2017</a>; <a href="https://n1info.rs/biznis/a351189-Brnabic-Da-izgradimo-ekonomiju-na-znanju-i-inovacijama/">N1, Dec 2017b</a>). The first AI claim found is a 2018 OECD remark (<a href="https://n1info.rs/biznis/a417316-Brnabic-Digitalizacija-izvor-rasta-na-trzistu/">N1, Sep 2018</a>).</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 31%" />
+<col style="width: 36%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr>
+<th>Speaker</th>
+<th>Office in corpus</th>
+<th>Claims</th>
+<th>Events</th>
+<th>Share of claims</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aleksandar Vučić</td>
+<td>President</td>
+<td>55</td>
+<td>21</td>
+<td>36%</td>
+</tr>
+<tr>
+<td>Ana Brnabić</td>
+<td>PM (to 2024); Speaker</td>
+<td>40</td>
+<td>19</td>
+<td>26%</td>
+</tr>
+<tr>
+<td>Mihailo Jovanović</td>
+<td>Director, Office for IT and eGovernment</td>
+<td>23</td>
+<td>14</td>
+<td>15%</td>
+</tr>
+<tr>
+<td>Marko Čadež</td>
+<td>President, PKS</td>
+<td>9</td>
+<td>8</td>
+<td>6%</td>
+</tr>
+<tr>
+<td>Jelena Begović</td>
+<td>Minister of Science</td>
+<td>7</td>
+<td>5</td>
+<td>5%</td>
+</tr>
+<tr>
+<td>Miloš Vučević</td>
+<td>PM</td>
+<td>4</td>
+<td>3</td>
+<td>3%</td>
+</tr>
+<tr>
+<td>Marko Đurić</td>
+<td>Foreign Minister</td>
+<td>4</td>
+<td>3</td>
+<td>3%</td>
+</tr>
+<tr>
+<td>Siniša Mali</td>
+<td>First Deputy PM, Finance</td>
+<td>4</td>
+<td>4</td>
+<td>3%</td>
+</tr>
+<tr>
+<td>Đuro Macut</td>
+<td>PM</td>
+<td>2</td>
+<td>1</td>
+<td>1%</td>
+</tr>
+<tr>
+<td>Others (Badža, Ružić, Stešević)</td>
+<td>Adviser, minister, official</td>
+<td>4</td>
+<td>4</td>
+<td>3%</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 32%" />
+<col style="width: 13%" />
+<col style="width: 11%" />
+<col style="width: 17%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Type</th>
+<th>Claims</th>
+<th>Share</th>
+<th>Quantified</th>
+<th>Domestic venue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Promise</td>
+<td>52</td>
+<td>34%</td>
+<td>26</td>
+<td>38</td>
+</tr>
+<tr>
+<td>Ranking or prestige</td>
+<td>42</td>
+<td>28%</td>
+<td>27</td>
+<td>26</td>
+</tr>
+<tr>
+<td>Vision</td>
+<td>34</td>
+<td>22%</td>
+<td>10</td>
+<td>23</td>
+</tr>
+<tr>
+<td>Achievement</td>
+<td>21</td>
+<td>14%</td>
+<td>17</td>
+<td>14</td>
+</tr>
+<tr>
+<td>Other (AI in politics)</td>
+<td>3</td>
+<td>2%</td>
+<td>0</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Total</td>
+<td>152</td>
+<td>100%</td>
+<td>80</td>
+<td>103</td>
+</tr>
+</tbody>
+</table></div>
+<p>Promises and prestige claims together make up 62% of the corpus. Achievement claims are only 14%, and several concern ICT exports rather than AI. About nine rows, eight of them before November 2024, concern ICT exports, e-government ranks or blockchain rather than AI; dropping them moves Vučić's share before and after November 2024 from 23% and 46% to 25% and 47% (inference). February and March 2026 alone account for 40 claims (26%) from 12 speaker-days, 27 of them Vučić's, around the Srbija 2030–2035 launch and the New Delhi summit.</p>
+<p>The register changed over time. Before November 2024, 32% of claims were prestige claims and 26% promises; afterwards the shares were 24% and 40%. Claims made abroad rose from 28% to 36%, mostly because of the New Delhi, Ankara and Beijing trips.</p>
+<p>The objects of talk changed too. In 2019–2021 claims concerned strategies, an institute and one supercomputer. In 2022–2024 they centred on GPAI and "firsts"; in 2026 on robots, gigawatts, language models and sovereignty.</p>
+<p>Sample of coded statements (Q = quantified):</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 13%" />
+<col style="width: 16%" />
+<col style="width: 7%" />
+<col style="width: 33%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>Date</th>
+<th>Speaker</th>
+<th>Type</th>
+<th>Q</th>
+<th>Claim (paraphrased)</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2019-11-05</td>
+<td>Jovanović</td>
+<td>Promise</td>
+<td>Y</td>
+<td>National AI platform with Huawei under USD 13m Chinese grant</td>
+<td><a href="https://www.ite.gov.rs/vest/en/373/the-office-for-it-and-egovernment-establishes-a-national-platform-for-the-development-of-artificial-intelligence.php">ITE</a></td>
+</tr>
+<tr>
+<td>2019-11-29</td>
+<td>Brnabić</td>
+<td>Prestige</td>
+<td>Y</td>
+<td>Serbia to join about twenty countries with an AI strategy</td>
+<td><a href="https://www.srbija.gov.rs/vest/en/148068/serbia-to-get-strategy-for-artificial-intelligence-soon.php">Gov</a></td>
+</tr>
+<tr>
+<td>2020-06-15</td>
+<td>Vučić</td>
+<td>Promise</td>
+<td>Y</td>
+<td>4,000 teachers to be trained at Chinese-partnered AI centre</td>
+<td><a href="https://n1info.rs/english/news/a610104-Serbias-President-talks-with-Chinese-made-humanoid-robot-Ema/">N1</a></td>
+</tr>
+<tr>
+<td>2020-10-28</td>
+<td>Brnabić</td>
+<td>Prestige</td>
+<td>Y</td>
+<td>Serbia 26th country with AI strategy, first in SEE</td>
+<td><a href="https://insajder.net/najvaznije-vesti/ekspoze-ane-brnabic-vlada-ekonomskog-i-politickog-kontinuiteta">Insajder</a></td>
+</tr>
+<tr>
+<td>2021-06-01</td>
+<td>Brnabić</td>
+<td>Promise</td>
+<td>N</td>
+<td>AI in primary curriculum from September 2021</td>
+<td><a href="https://www.kurir.rs/vesti/politika/3700201/premijerka-brnabic-od-1-septembra-vestacka-inteligencija-u-nastavi">Kurir</a></td>
+</tr>
+<tr>
+<td>2021-12-06</td>
+<td>Vučić</td>
+<td>Achievement</td>
+<td>Y</td>
+<td>Platform can process a million scans a day</td>
+<td><a href="https://n1info.rs/english/news/vucic-opens-national-ai-platform-data-base/">N1</a></td>
+</tr>
+<tr>
+<td>2021-12-06</td>
+<td>Vučić</td>
+<td>Promise</td>
+<td>N</td>
+<td>Kragujevac facility for police, BIA and Army data</td>
+<td><a href="https://www.slobodnaevropa.org/a/srbija-vestacka-inteligencija-it/31596038.html">RSE</a></td>
+</tr>
+<tr>
+<td>2021-12-07</td>
+<td>Brnabić</td>
+<td>Prestige</td>
+<td>N</td>
+<td>First supercomputer is the only one in the region</td>
+<td><a href="https://www.srbija.gov.rs/vest/en/182122/environmental-protection-among-government-priorities.php">Gov</a></td>
+</tr>
+<tr>
+<td>2022-10-03</td>
+<td>Čadež</td>
+<td>Promise</td>
+<td>N</td>
+<td>AI little used for innovation; programme to expand</td>
+<td><a href="https://www.kurir.rs/vesti/politika/4023287/premijerka-brnabic-u-proteklih-godinu-dana-svako-drugo-novo-radno-mesto-u-privredi-bilo-u-ikt-sektoru">Kurir</a></td>
+</tr>
+<tr>
+<td>2022-11-29</td>
+<td>Brnabić</td>
+<td>Prestige</td>
+<td>N</td>
+<td>GPAI entry puts Serbia among most developed countries</td>
+<td><a href="https://www.srbija.gov.rs/vest/en/198235/confirmation-of-serbias-work-so-far-in-field-of-artificial-intelligence.php">Gov</a></td>
+</tr>
+<tr>
+<td>2023-02-13</td>
+<td>Brnabić</td>
+<td>Prestige</td>
+<td>Y</td>
+<td>One of 11 countries with AI in schools</td>
+<td><a href="https://srbija.gov.rs/vest/en/201801/use-of-smart-technologies-necessary-for-social-progress.php">Gov</a></td>
+</tr>
+<tr>
+<td>2023-07-03</td>
+<td>Brnabić</td>
+<td>Vision</td>
+<td>N</td>
+<td>Serbia to be European centre for AI investment</td>
+<td><a href="https://n1info.rs/biznis/brnabic-srbija-da-bude-evropski-centar-za-investicije-za-vestacku-inteligenciju/">N1</a></td>
+</tr>
+<tr>
+<td>2023-12-08</td>
+<td>Vučić</td>
+<td>Promise</td>
+<td>N</td>
+<td>More AI education for children after Wozniak visit</td>
+<td><a href="https://www.kurir.rs/vesti/politika/4310770/bice-jos-iznenadjenja-vucic-o-poseti-voznijaka-jos-ce-najznacajnijih-ljudi-sveta-zatraziti-srpski-pasos-jer-cene-politiku-srbije">Kurir</a></td>
+</tr>
+<tr>
+<td>2024-01-20</td>
+<td>Brnabić</td>
+<td>Promise</td>
+<td>Y</td>
+<td>About EUR 70m in AI by 2027</td>
+<td><a href="https://www.tanjug.rs/english/economy/70171/brnabic-serbia-to-invest-around-70-mln-euros-in-ai-by-2027/vest">Tanjug</a></td>
+</tr>
+<tr>
+<td>2024-01-20</td>
+<td>Brnabić</td>
+<td>Promise</td>
+<td>Y</td>
+<td>EUR 30m supercomputer by end-2025</td>
+<td><a href="https://www.tanjug.rs/english/economy/70171/brnabic-serbia-to-invest-around-70-mln-euros-in-ai-by-2027/vest">Tanjug</a></td>
+</tr>
+<tr>
+<td>2024-02-22</td>
+<td>Badža</td>
+<td>Promise</td>
+<td>Y</td>
+<td>EUR 100m in AI by 2026</td>
+<td><a href="https://www.tanjug.rs/english/economy/75285/naled-serbia-to-invest-100-mln-euros-in-ai-development-by-2026/vest">Tanjug</a></td>
+</tr>
+<tr>
+<td>2024-07-11</td>
+<td>Brnabić</td>
+<td>Achievement</td>
+<td>Y</td>
+<td>Platform serves 35 institutions and 33 startups</td>
+<td><a href="https://www.parlament.gov.rs/National_Assembly_Speaker_at_Public_Debate_on_2024-2030_Artificial_Intelligence_Development_Strategy_Proposal.49353.537.html">Parliament</a></td>
+</tr>
+<tr>
+<td>2024-08-30</td>
+<td>Vučić</td>
+<td>Promise</td>
+<td>N</td>
+<td>GPAI chair will attract AI investment</td>
+<td><a href="https://biznis.rs/vesti/predsedavanje-srbije-globalnom-inicijativom-za-ai-donece-nove-investicije/">Biznis.rs</a></td>
+</tr>
+<tr>
+<td>2024-12-26</td>
+<td>Vučić</td>
+<td>Other</td>
+<td>N</td>
+<td>Opponents used AI to doctor rally footage</td>
+<td><a href="https://n1info.rs/vesti/vucic-o-skupu-u-sava-centru-vestackom-inteligencijom-dodavali-kriminalce-i-krezube/">N1</a></td>
+</tr>
+<tr>
+<td>2025-04-06</td>
+<td>Jovanović</td>
+<td>Promise</td>
+<td>Y</td>
+<td>EUR 36m supercomputer with Mistral models</td>
+<td><a href="https://www.021.rs/info/srbija/406204/srbija-kupuje-superkompjuter-za-50-miliona-evra">021</a></td>
+</tr>
+<tr>
+<td>2025-06-09</td>
+<td>Jovanović</td>
+<td>Prestige</td>
+<td>Y</td>
+<td>Third supercomputer puts Serbia at top with 2–3 European states</td>
+<td><a href="https://www.b92.net/biz/srbija/vesti/136554/stize-superkompjuter-radnici-ce-u-srbiji-doznake-za-bolovanje-slati-elektronski/vest">B92</a></td>
+</tr>
+<tr>
+<td>2025-12-31</td>
+<td>Jovanović</td>
+<td>Prestige</td>
+<td>Y</td>
+<td>39th of 195, top 20%</td>
+<td><a href="https://biznis.rs/vesti/srbija/srbija-u-top-20-odsto-najspremnijih-ekonomija-sveta-za-ai/">Biznis.rs</a></td>
+</tr>
+<tr>
+<td>2025-12-31</td>
+<td>Brnabić</td>
+<td>Prestige</td>
+<td>N</td>
+<td>Ranking confirms Vučić's vision</td>
+<td><a href="https://www.b92.net/english/business-economy/194834/serbia-ranks-among-the-top-20-of-the-worlds-most-prepared-economies-for-artificial-intelligence/vest">B92 EN</a></td>
+</tr>
+<tr>
+<td>2026-02-02</td>
+<td>Vučić</td>
+<td>Promise</td>
+<td>Y</td>
+<td>8,000 AI-industry jobs by 2030</td>
+<td><a href="https://www.021.rs/info/srbija/433991/vucic-sa-humanoidnim-robotima-jos-sam-kolo-da-nauce-da-igraju">021</a></td>
+</tr>
+<tr>
+<td>2026-02-02</td>
+<td>Vučić</td>
+<td>Promise</td>
+<td>Y</td>
+<td>Thousands of armed robots at next parade</td>
+<td><a href="https://www.tanjug.rs/english/economy/227131/vucic-serbia-could-start-producing-humanoid-robots-this-year/vest">Tanjug</a></td>
+</tr>
+<tr>
+<td>2026-02-12</td>
+<td>Vučić</td>
+<td>Promise</td>
+<td>Y</td>
+<td>30 data factories in towns across Serbia</td>
+<td><a href="https://www.b92.net/biz/srbija/vesti/207282/vucic-iz-ankare-kupicemo-jos-superkompjutera-poredimo-se-sa-najmocnijim-zemljama/vest">B92</a></td>
+</tr>
+<tr>
+<td>2026-02-17</td>
+<td>Vučić</td>
+<td>Prestige</td>
+<td>Y</td>
+<td>Serbia 39th in the world in AI</td>
+<td><a href="https://www.b92.net/biz/srbija/vesti/208588/vucic-iz-nju-delhija-do-kraja-godine-stize-treci-superkompjuter-u-kragujevac-prepoznali-smo-vaznost-ai/vest">B92</a></td>
+</tr>
+<tr>
+<td>2026-02-18</td>
+<td>Čadež</td>
+<td>Vision</td>
+<td>Y</td>
+<td>Without AI, GDP falls over 11% behind in a decade</td>
+<td><a href="https://vreme.com/drustvo/srbija-ce-koristiti-ai-za-predvidi-bolesti-u-zemlji-i-jos-mnoga-ozbiljna-cuda/">Vreme</a></td>
+</tr>
+<tr>
+<td>2026-03-07</td>
+<td>Vučić</td>
+<td>Promise</td>
+<td>Y</td>
+<td>1,000 humanoid robots and 10,000 robot dogs</td>
+<td><a href="https://www.021.rs/story/Info/Srbija/437003/Srbija-2030-2035-Mir-fabrika-dronova-1000-covekolikih-robota-10000-pasa-robota-plata-1700-evra.html">021</a></td>
+</tr>
+<tr>
+<td>2026-03-07</td>
+<td>Jovanović</td>
+<td>Promise</td>
+<td>Y</td>
+<td>1 GW data-centre capacity by 2035</td>
+<td><a href="https://n1info.rs/biznis/vucic-strategija-srbija-2035/">N1</a></td>
+</tr>
+<tr>
+<td>2026-04-29</td>
+<td>Macut</td>
+<td>Promise</td>
+<td>Y</td>
+<td>National Serbian language model; 11 institutions sign</td>
+<td><a href="https://www.srbija.gov.rs/vest/en/276422/preserving-cultural-heritage-serbian-language-in-digital-era.php">Gov</a></td>
+</tr>
+<tr>
+<td>2026-04-30</td>
+<td>Vučić</td>
+<td>Prestige</td>
+<td>Y</td>
+<td>No comparable data centre in region</td>
+<td><a href="https://www.021.rs/info/srbija/442118/pusten-u-rad-novi-superkompjuter-u-data-centru-u-kragujevcu-bice-potrebne-dodatne-kolicine-struje">021</a></td>
+</tr>
+<tr>
+<td>2026-05-27</td>
+<td>Vučić</td>
+<td>Promise</td>
+<td>Y</td>
+<td>Robot assembly from 15 July</td>
+<td><a href="https://n1info.rs/vesti/vucic-do-15-jula-pocecemo-sa-proizvodnjom-humanoidnih-robota-u-srbiji/">N1</a></td>
+</tr>
+<tr>
+<td>2026-07-06</td>
+<td>Jovanović</td>
+<td>Prestige</td>
+<td>Y</td>
+<td>2nd in Europe on World Bank digital index</td>
+<td><a href="https://www.tanjug.rs/english/economy/264169/jovanovic-ai-important-for-serbias-future-development/vest">Tanjug</a></td>
+</tr>
+<tr>
+<td>2026-08-04</td>
+<td>Vučić</td>
+<td>Prestige</td>
+<td>N</td>
+<td>Serbia best in region in AI, no doubt</td>
+<td><a href="https://www.b92.net/biz/srbija/vesti/255919/najbolji-smo-u-regionu-ali-evropa-je-druga-prica-evo-sta-kaze-vucic-o-razvoju-ai/vest">B92</a></td>
+</tr>
+<tr>
+<td>2026-11-02</td>
+<td>Jovanović</td>
+<td>Achievement</td>
+<td>N</td>
+<td>AI assistant books ID appointments</td>
+<td><a href="https://n1info.rs/vesti/u-srbiji-omoguceno-podnosenje-zahteva-za-izdavanje-licne-karte-uz-pomoc-vestacke-inteligencije/">N1</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="timing">Timing</h3>
+<p>I compared claim rates in the 60, 90 and 120 days before each election inside the corpus period. These are 2 April 2017, 21 June 2020, 3 April 2022, 17 December 2023 and 25 October 2026. Tests are exact conditional binomial tests of equal Poisson rates. They assume Poisson counts against a pooled baseline; monthly counts are overdispersed (dispersion about 4.4) and the claim rate rose about eightfold over the period, so the p-values below are optimistic (inference).</p>
+<div class="table-wrap"><table style="width:99%;">
+<colgroup>
+<col style="width: 32%" />
+<col style="width: 16%" />
+<col style="width: 10%" />
+<col style="width: 23%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Window or split</th>
+<th>Claims inside (rate per month)</th>
+<th>Rate outside per month</th>
+<th>Rate ratio, claims (p)</th>
+<th>Rate ratio, events (p)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>60 days before elections</td>
+<td>9 (0.91)</td>
+<td>1.32</td>
+<td>0.69 (0.38)</td>
+<td>0.71 (0.69)</td>
+</tr>
+<tr>
+<td>90 days before elections</td>
+<td>10 (0.68)</td>
+<td>1.37</td>
+<td>0.49 (0.03; about 0.29 allowing for overdispersion)</td>
+<td>0.55 (0.18)</td>
+</tr>
+<tr>
+<td>120 days before elections</td>
+<td>22 (1.17)</td>
+<td>1.31</td>
+<td>0.90 (0.74)</td>
+<td>0.91 (0.88)</td>
+</tr>
+<tr>
+<td>90 days, 2017–2025 only</td>
+<td>5 (0.42)</td>
+<td>0.85</td>
+<td>0.50 (0.17)</td>
+<td>0.31 (0.12)</td>
+</tr>
+<tr>
+<td>90 days, Vučić only</td>
+<td>6 (0.41)</td>
+<td>0.47</td>
+<td>0.86 (0.84)</td>
+<td>1.17 (0.74)</td>
+</tr>
+<tr>
+<td>After 1 Nov 2024 vs before</td>
+<td>87 (3.58)</td>
+<td>0.69</td>
+<td>5.2 (&lt;0.001)</td>
+<td>4.7 (&lt;0.001)</td>
+</tr>
+<tr>
+<td>After 30 Nov 2022 vs before</td>
+<td>121 (2.56)</td>
+<td>0.44</td>
+<td>5.9</td>
+<td>5.3</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Elections.</strong> No window shows clustering; the 90-day claim-level ratio is below one, but that deficit is not significant once the secular trend and overdispersion are allowed for (p about 0.29), and nothing survives event-level testing. Only ten claims fall in 90-day windows, from six speaker-days.</p>
+<p>The corpus has no rows before September 2018, so the 2017 window adds empty exposure; dropping it gives a 90-day claim ratio of 0.56 (p = 0.09). Adding the June 2024 Belgrade and local elections, which the window list omits, leaves the ratios at 0.49 for claims and 0.61 for events (inference). The 120-day ratio nears one only because of the platform launch on 6–7 December 2021. That event, with the president, prime minister and US ambassador, fell about 118 days before the April 2022 vote (<a href="https://n1info.rs/english/news/vucic-opens-national-ai-platform-data-base/">N1</a>).</p>
+<p>The test has limited power. With 82 events, about 10.3 would fall in 90-day windows by chance; a doubling would be detected with roughly 67% power (nearer 45% allowing for overdispersion). Moderate clustering below a ratio of two cannot be excluded, but the observed six in-window events make strong clustering unlikely.</p>
+<p>Two in-window events are notable. Vučić toured a Chinese-partnered robotics and AI centre six days before the June 2020 vote (<a href="https://predsednik.rs/en/press-center/news/a-tour-of-the-exhibition-space-of-the-centre-for-robotics-and-artificial-intelligence-in-education">Predsednik.rs</a>). He promoted AI education on TV Pink nine days before the December 2023 vote (<a href="https://www.kurir.rs/vesti/politika/4310770/bice-jos-iznenadjenja-vucic-o-poseti-voznijaka-jos-ce-najznacajnijih-ljudi-sveta-zatraziti-srpski-pasos-jer-cene-politiku-srbije">Kurir</a>).</p>
+<p>The 2026 campaign window was quiet. N1's AI tag shows six Vučić-AI headlines in February–March 2026 (<a href="https://n1info.rs/tag/vestacka-inteligencija/10/">N1 tag, p.10</a>; <a href="https://n1info.rs/tag/vestacka-inteligencija/11/">p.11</a>). It shows none from July to November 2026 (<a href="https://n1info.rs/tag/vestacka-inteligencija/">p.1</a>; <a href="https://n1info.rs/tag/vestacka-inteligencija/3/">p.3</a>; <a href="https://n1info.rs/tag/vestacka-inteligencija/5/">p.5</a>).</p>
+<p>The government's English news feed is consistent. None of 22 sampled headlines from 14 October to 8 November 2026 concerned AI (<a href="https://www.srbija.gov.rs/vesti/en/129707/news.php">Gov news list</a>; <a href="https://www.srbija.gov.rs/vest/en/276422/preserving-cultural-heritage-serbian-language-in-digital-era.php">Gov, 29 Apr 2026 page sidebar</a>). One caretaker-PM item in that sample stressed public order on election day (<a href="https://www.srbija.gov.rs/vest/en/290280/importance-of-maintaining-public-order-peace-on-election-day.php">Gov, 21 Oct 2026</a>).</p>
+<p><strong>Crisis.</strong> The large contrast is temporal, not electoral. Claim rates after the 1 November 2024 canopy collapse were 5.2 times the earlier rate; Vučić's own rate rose about tenfold in claims and about sixfold in speaker-days.</p>
+<p>The rise was not an immediate response to the collapse. In the 15 months after it (November 2024 – January 2026) the claim rate was 1.5 a month, below the 2.2 of January–October 2024, and Vučić made three AI claims. The surge peaked in February–March 2026, seven to eight months before the snap poll. Without those two months (removing both their claims and their exposure), the post-collapse ratio falls to about 3.0 for claims and 3.8 for speaker-days (inference). Beta's analysis read the March strategy launch as preparation for elections (<a href="https://eualive.net/?p=12782">EUalive</a>). The pattern is consistent with a pre-campaign agenda push rather than last-minute campaigning (inference).</p>
+<p><strong>Robustness.</strong> Three confounds weaken causal readings. First, search and listing pages favour recent items, inflating 2025–26. The source mix also drifts: official government sites supply 28% of claims before November 2024 and 11% after. By source, the post-November 2024 claim ratio is 2.1 on official sites, 1.8 on Biznis.rs, 4.5 on Tanjug and 8.1 on N1. A constant true rate with a detection probability that halves every 20 months reproduces both the 5.2 and the 5.9 ratios (inference). The five-fold figure is therefore an upper bound; the most stable archives show about a doubling. Second, 2024 coincided with GPAI duties and a new strategy, which generate statements regardless of politics.</p>
+<p>Third, the ChatGPT cut produces a similar ratio (5.9), so the crisis split cannot be separated from a global AI boom. The November 2024 split was not the pre-specified break; chapter 17 names November 2022. The timing evidence is therefore descriptive. Content and attribution, examined next, carry more diagnostic weight.</p>
+<h3 id="prestige-signalling">Prestige signalling</h3>
+<p>Prestige claims are 28% of the corpus, and 62% of them were made to domestic audiences. Brnabić made 18, Vučić 10 and Jovanović 5. The table checks the main ranking claims against the source indices.</p>
+<div class="table-wrap"><table style="width:99%;">
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 16%" />
+<col style="width: 15%" />
+<col style="width: 34%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Speaker</th>
+<th>Date</th>
+<th>Actual index value</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>39th of 195; "top 20%" most AI-ready</td>
+<td>Office for IT (Jovanović); Brnabić</td>
+<td>31 Dec 2025</td>
+<td>Corrected GARI 2025 (Jan 2026): 40th of 195; December release had wrong scores</td>
+<td><a href="https://biznis.rs/vesti/srbija/srbija-u-top-20-odsto-najspremnijih-ekonomija-sveta-za-ai/">Biznis.rs</a>; <a href="https://nsp.nanet.go.kr/nsp-data/plan/doc/20260223/202602231041504921.pdf">GARI 2025</a></td>
+</tr>
+<tr>
+<td>39th in the world for AI, or for adopting AI</td>
+<td>Vučić</td>
+<td>17 Feb, 7 Mar 2026</td>
+<td>GARI scores government readiness; Serbia's weakest pillar is Development and Diffusion, 35.78</td>
+<td><a href="https://www.b92.net/biz/srbija/vesti/208588/vucic-iz-nju-delhija-do-kraja-godine-stize-treci-superkompjuter-u-kragujevac-prepoznali-smo-vaznost-ai/vest">B92</a>; <a href="https://www.021.rs/story/Info/Srbija/437003/Srbija-2030-2035-Mir-fabrika-dronova-1000-covekolikih-robota-10000-pasa-robota-plata-1700-evra.html">021</a>; <a href="https://nsp.nanet.go.kr/nsp-data/plan/doc/20260223/202602231041504921.pdf">GARI 2025</a></td>
+</tr>
+<tr>
+<td>Rise "from 57th to 39th", "historic"</td>
+<td>Office for IT; Vučić</td>
+<td>31 Dec 2025; press conference, date not shown</td>
+<td>2025 framework changed to 6 pillars, 69 indicators; earlier ranks 46/172 (2020), 59/181 (2022), 57/193 (2023)</td>
+<td><a href="https://www.telegraf.rs/amp/english/4242328-vucic-serbia-is-among-top-20-percent-countries-in-terms-of-readiness-for-use-of-ai">Telegraf</a>; <a href="https://www.slobodnaevropa.org/a/veštačka-inteligencija-u-praksi-srbije/31165795.html">RSE 2021</a>; <a href="https://www.digdir.no/sites/sogn/files/2023-08/Government_AI_Readiness_2022.pdf">GARI 2022</a>; <a href="https://www.digdir.no/sites/sogn/files/2024-03/GovernmentAIReadinessIndex2023.pdf">GARI 2023</a></td>
+</tr>
+<tr>
+<td>One of nine leading countries in AI</td>
+<td>Government; Brnabić</td>
+<td>13 Feb 2023</td>
+<td>One boxed example (Box 29) in an OECD-OPSI report that reviewed 1,084 initiatives and ranked none (<a href="https://oecd-opsi.org/publications/trends-2023/">OPSI 2023</a>)</td>
+<td><a href="https://biznis.rs/vesti/srbija/srbija-u-devet-vodecih-zemalja-na-polju-primene-vestacke-inteligencije/">Biznis.rs</a></td>
+</tr>
+<tr>
+<td>Only free national supercomputer</td>
+<td>Brnabić</td>
+<td>2023</td>
+<td>Fact-checkers found Croatia and Slovenia also offer free research access</td>
+<td><a href="https://vreme.com/drustvo/srbija-ce-koristiti-ai-za-predvidi-bolesti-u-zemlji-i-jos-mnoga-ozbiljna-cuda/">Vreme</a></td>
+</tr>
+<tr>
+<td>Best in the region beyond doubt</td>
+<td>Vučić</td>
+<td>4 Aug 2026</td>
+<td>IMF AIPI 2023: Serbia 0.537, 51st of 165; below Slovenia, Romania, Greece, Croatia, Bulgaria, Hungary</td>
+<td><a href="https://www.b92.net/biz/srbija/vesti/255919/najbolji-smo-u-regionu-ali-evropa-je-druga-prica-evo-sta-kaze-vucic-o-razvoju-ai/vest">B92</a>; <a href="https://www.imf.org/external/datamapper/api/v1/AI_PI/SRB/HRV/SVN/MKD/MNE/BIH/ALB/HUN/ROU/BGR">IMF</a></td>
+</tr>
+<tr>
+<td>No comparable data centre in region</td>
+<td>Vučić</td>
+<td>30 Apr 2026</td>
+<td>Serbia has 13 data centres; Croatia 16, Slovenia 20, Romania 63 (counts, not capacity)</td>
+<td><a href="https://www.021.rs/info/srbija/442118/pusten-u-rad-novi-superkompjuter-u-data-centru-u-kragujevcu-bice-potrebne-dodatne-kolicine-struje">021</a>; <a href="https://n1info.rs/vesti/u-eu-radi-vise-od-3000-data-centara-srbija-ima-13/">N1</a></td>
+</tr>
+<tr>
+<td>Supercomputer puts Serbia at the top with 2–3 European states</td>
+<td>Jovanović; Vučić</td>
+<td>9 Jun, 17 Nov 2025</td>
+<td>Third machine: 640 superchips per the government (Eviden: 300 GPUs); a EUR 30m HPC lot in a EUR 50m contract, which officials call EUR 36m (<a href="https://www.parlament.gov.rs/upload/archive/files/lat/pdf/zakoni/14_saziv/101-26%20-%20Lat..pdf">Law 101-26</a>); still due end-2026; no benchmark cited</td>
+<td><a href="https://www.b92.net/biz/srbija/vesti/136554/stize-superkompjuter-radnici-ce-u-srbiji-doznake-za-bolovanje-slati-elektronski/vest">B92</a>; <a href="https://www.b92.net/lokal/kragujevac/drustvo/182348/u-toku-instaliranje-drugog-superkompjutera-u-drzavnom-data-centru/vest">B92</a>; <a href="https://biznis.rs/vesti/srbija/srbija-ubrzava-primenu-vestacke-inteligencije-ai-uskoro-zakazuje-i-termine-za-pasose/">Biznis.rs</a></td>
+</tr>
+<tr>
+<td>Presiding over GPAI as recognition</td>
+<td>Begović; Đurić</td>
+<td>8 Mar 2024; 30 Jun 2026</td>
+<td>Elected 2024 incoming chair under GPAI's troika rules, the basis of the three-year framing; after the July 2024 OECD integration, 2025 Plenary co-chair with Slovakia; 44 members; rotating, not a competitive award (<a href="https://wp.oecd.ai/app/uploads/2024/12/GPAI20245-REV2.en_.pdf">GPAI 2024</a>)</td>
+<td><a href="https://srbija.gov.rs/vest/en/220239/serbia-will-chair-gpai-for-next-three-years.php">Gov</a>; <a href="https://mfa.gov.rs/en/press-service/statements/djuric-serbia-strong-free-and-open-business">MFA</a>; <a href="https://www.tanjug.rs/english/politics/262880/djuric-serbia-regional-leader-in-ai-development/vest">Tanjug</a></td>
+</tr>
+<tr>
+<td>2nd in Europe, 6th worldwide, World Bank index</td>
+<td>Jovanović</td>
+<td>6 Jul 2026</td>
+<td>World Bank staff: top 10 on GovTech Maturity Index, up from 51st in 2020; the Bank calls the GTMI not a ranking, and it measures digital-government maturity, including an AI-ethics policy indicator, not AI use (<a href="https://www.worldbank.org/content/programs/govtech/en/gtmi-2025-update.html">WB GTMI 2025</a>)</td>
+<td><a href="https://www.tanjug.rs/english/economy/264169/jovanovic-ai-important-for-serbias-future-development/vest">Tanjug</a>; <a href="https://pubt.io/view/5E8D282B052EDB3BBA5494A1A384BB8B165EF1ED">World Bank op-ed</a></td>
+</tr>
+<tr>
+<td>First in SEE, 26th worldwide with AI strategy</td>
+<td>Brnabić; Vučević</td>
+<td>28 Oct 2020; 3 Dec 2024</td>
+<td>Not verified here; consistent with GARI 2025 Policy Capacity score of 100</td>
+<td><a href="https://insajder.net/najvaznije-vesti/ekspoze-ane-brnabic-vlada-ekonomskog-i-politickog-kontinuiteta">Insajder</a>; <a href="https://srbija.gov.rs/vest/en/238528/serbia-seeks-best-possible-starting-position-in-new-industrial-revolution.php">Gov</a></td>
+</tr>
+<tr>
+<td>One of 11 countries with AI in school curricula</td>
+<td>Brnabić</td>
+<td>13 Feb 2023; 11 Jul 2024</td>
+<td>Attributed to UNESCO; no study cited; not verified</td>
+<td><a href="https://srbija.gov.rs/vest/en/201801/use-of-smart-technologies-necessary-for-social-progress.php">Gov</a>; <a href="https://www.parlament.gov.rs/National_Assembly_Speaker_at_Public_Debate_on_2024-2030_Artificial_Intelligence_Development_Strategy_Proposal.49353.537.html">Parliament</a></td>
+</tr>
+<tr>
+<td>Record AI services exports</td>
+<td>Jovanović</td>
+<td>22 Feb 2026</td>
+<td>No AI figure given; only ICT exports above EUR 4.5bn</td>
+<td><a href="https://n1info.rs/biznis/jovanovic-srbija-jaca-svoju-poziciju-u-oblasti-vestacke-inteligencije-rekordan-izvoz-ai-usluga/">N1</a></td>
+</tr>
+<tr>
+<td>First in Europe with humanoid robots</td>
+<td>Vučić</td>
+<td>2 Feb, 27 May 2026</td>
+<td>Unsupported in reporting; production start not confirmed in sources consulted</td>
+<td><a href="https://www.tanjug.rs/english/economy/227131/vucic-serbia-could-start-producing-humanoid-robots-this-year/vest">Tanjug</a>; <a href="https://n1info.rs/vesti/vucic-do-15-jula-pocecemo-sa-proizvodnjom-humanoidnih-robota-u-srbiji/">N1</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The flagship claim.</strong> The "39th, top 20%" message rests on a release that Oxford Insights itself corrected. The January 2026 version states that the December 2025 publication contained incorrect scores and rankings, and lists Serbia 40th (<a href="https://nsp.nanet.go.kr/nsp-data/plan/doc/20260223/202602231041504921.pdf">GARI 2025</a>). Rank 40 of 195 is the 20.5th percentile from the top, so "top 20%" no longer holds strictly (inference).</p>
+<p>After the correction Vučić kept citing "39th" in February and March, and Jovanović the "top 20%" at Kopaonik in March 2026 (<a href="https://www.danas.rs/vesti/ekonomija/jovanovic-srbija-u-grupi-20-odsto-najspremnijih-zemalja-za-primenu-vestacke-inteligencije/">Danas</a>). Media relayed the release without methodological comment (<a href="https://vreme.com/?p=4963940">Vreme</a>; <a href="https://en.nuns.rs/?p=7637">NUNS</a>).</p>
+<p><strong>Composition.</strong> Serbia's 2025 profile is lopsided: Policy Capacity 100, Public Sector Adoption 83.92, Governance 78.64. Its AI Infrastructure scores 52.75, Resilience 44.42 and Development and Diffusion 35.78 (<a href="https://nsp.nanet.go.kr/nsp-data/plan/doc/20260223/202602231041504921.pdf">GARI 2025</a>). The rank rests on policy capacity and e-government, not on an AI economy (inference). Policy Capacity scores whether a government can design and implement AI policy, not its output of documents; Serbia is one of four countries at 100. Development and Diffusion is also the weakest pillar for most regional peers (Croatia 29.92, Romania 38.06, Bulgaria 39.78, Greece 41.50), and Serbia's 40th place is above Greece (42nd), Romania (57th), Bulgaria (59th) and Croatia (72nd) (<a href="https://nsp.nanet.go.kr/nsp-data/plan/doc/20260223/202602231041504921.pdf">GARI 2025</a>).</p>
+<p><strong>Comparability.</strong> The "57 to 39" jump crosses a methodology break. The 2025 edition reframed the question and moved to six pillars and 69 indicators (<a href="https://complexdiscovery.com/government-ai-readiness-index-2025-eastern-europes-quiet-rise/">ComplexDiscovery</a>). Under the older design Serbia slid from 46th of 172 in 2020 (<a href="https://www.slobodnaevropa.org/a/veštačka-inteligencija-u-praksi-srbije/31165795.html">RSE 2021</a>) to 59th of 181, scoring 52.96, in 2022 (<a href="https://www.digdir.no/sites/sogn/files/2023-08/Government_AI_Readiness_2022.pdf">GARI 2022</a>).</p>
+<p>In 2023 Serbia was 57th of 193, scoring 55.57; its Technology Sector pillar was weakest, at 37.13 (<a href="https://www.digdir.no/sites/sogn/files/2024-03/GovernmentAIReadinessIndex2023.pdf">GARI 2023</a>). No official statement in the corpus cites the 2022 fall (inference from the corpus).</p>
+<p><strong>Other benchmarks.</strong> The IMF AI Preparedness Index put Serbia at 0.537 in 2023. That is 51st of 165 economies returned by the IMF API, above the emerging-market mean of 0.465 (<a href="https://www.imf.org/external/datamapper/api/v1/AI_PI/SRB/HRV/SVN/MKD/MNE/BIH/ALB/HUN/ROU/BGR">IMF</a>). Serbia leads the Western Balkans there but trails every EU neighbour.</p>
+<p>Tortoise's index covers 62 countries; the accessible page does not confirm Serbia's inclusion (<a href="https://www.tortoisemedia.com/intelligence/global-ai/">Tortoise</a>). Researchers at Belgrade's FON have also questioned GARI's simple averaging and weights (<a href="https://rfos.fon.bg.ac.rs/handle/123456789/2913">Gušavac Andrić et al. 2024</a>). I could not open Stanford AI Index country data within the fetch limits.</p>
+<p><strong>Audience.</strong> Many prestige claims were made abroad and re-broadcast at home. Brnabić's Dubai, Chicago and Paris remarks reached domestic readers through government releases and Kurir (<a href="https://srbija.gov.rs/vest/en/201801/use-of-smart-technologies-necessary-for-social-progress.php">Gov</a>; <a href="https://biznis.kurir.rs/amp/4188984/srbija-moze-da-bude-regionalni-lider-premijerka-brnabic-na-samitu-o-vestackoj-inteligenciji-i-inovacijama">Kurir</a>). The international venue served partly as a stage for domestic consumption (inference).</p>
+<p>GPAI was used the same way. Serbia was elected 2024 incoming chair under GPAI's troika rules, so the three-year framing was accurate when announced; after the July 2024 OECD integration it co-chaired the 2025 Plenary with Slovakia (<a href="https://wp.oecd.ai/app/uploads/2024/12/GPAI20245-REV2.en_.pdf">GPAI 2024</a>). The role rotates and is not a competitive award (<a href="https://srbija.gov.rs/vest/en/220239/serbia-will-chair-gpai-for-next-three-years.php">Gov</a>; <a href="https://mfa.gov.rs/en/press-service/statements/djuric-serbia-strong-free-and-open-business">MFA</a>). Domestic messaging nonetheless framed it as recognition of leadership (<a href="https://www.tanjug.rs/english/politics/262880/djuric-serbia-regional-leader-in-ai-development/vest">Tanjug</a>).</p>
+<p><strong>Framing.</strong> The "nine leading countries" headline turned a single boxed example in an OECD-OPSI report that reviewed 1,084 initiatives and ranked none into a country ranking (<a href="https://oecd-opsi.org/publications/trends-2023/">OPSI 2023</a>; <a href="https://biznis.rs/vesti/srbija/srbija-u-devet-vodecih-zemalja-na-polju-primene-vestacke-inteligencije/">Biznis.rs</a>). In Paris in 2022 Brnabić said Serbia "has joined the countries that are technologically and economically most developed" (<a href="https://www.srbija.gov.rs/vest/en/198235/confirmation-of-serbias-work-so-far-in-field-of-artificial-intelligence.php">Gov</a>). The pattern is selective, positively framed and domestically amplified (inference).</p>
+<h3 id="personalisation">Personalisation</h3>
+<p>The voice of AI policy shifted from a technocratic prime minister towards the president, but how far depends on the unit of count. Before November 2024 Brnabić voiced 38 of 65 claims and Vučić 15. Afterwards Vučić voiced 40 of 87, and 37 of 65 in 2026. Counted by speaker-days, the robustness unit, his share rose only from 22% (8 of 37) to 29% (13 of 45), which is not significant (Fisher p = 0.61). Five appearances in February–March 2026 (2, 12, 17 and 19 February, 7 March) yield 27 of his 40 later claims; without those two months his claim share rises only from 23% to 28%. Part of the shift also reflects office changes: Brnabić left the premiership in 2024 (inference).</p>
+<p>In the earlier phase Brnabić was the face of AI policy, mostly abroad and in a technocratic register. The Office for IT acted as an institutional voice, and Jovanović's share grew after 2024. Vučić's speaker-days rose from 0.09 to 0.54 per month across the crisis cut.</p>
+<p>Vučić personally announced state procurement abroad: supercomputers and robot factories in Ankara, a third supercomputer in New Delhi, robots in Beijing (<a href="https://www.b92.net/biz/srbija/vesti/207282/vucic-iz-ankare-kupicemo-jos-superkompjutera-poredimo-se-sa-najmocnijim-zemljama/vest">B92</a>; <a href="https://www.b92.net/biz/srbija/vesti/208588/vucic-iz-nju-delhija-do-kraja-godine-stize-treci-superkompjuter-u-kragujevac-prepoznali-smo-vaznost-ai/vest">B92</a>; <a href="https://n1info.rs/vesti/vucic-do-15-jula-pocecemo-sa-proizvodnjom-humanoidnih-robota-u-srbiji/">N1</a>). He opened the national platform in 2021 and the upgraded supercomputer in 2026. In 2026 he was the only speaker quoted (<a href="https://n1info.rs/english/news/vucic-opens-national-ai-platform-data-base/">N1</a>; <a href="https://www.021.rs/info/srbija/442118/pusten-u-rad-novi-superkompjuter-u-data-centru-u-kragujevcu-bice-potrebne-dodatne-kolicine-struje">021</a>).</p>
+<p>Subordinates credited him explicitly. Brnabić said the 2025 ranking confirmed "President Aleksandar Vučić's vision" (<a href="https://www.b92.net/english/business-economy/194834/serbia-ranks-among-the-top-20-of-the-worlds-most-prepared-economies-for-artificial-intelligence/vest">B92 EN</a>).</p>
+<p>Jovanović attended a UN AI forum as Vučić's envoy (<a href="https://www.tanjug.rs/english/economy/264169/jovanovic-ai-important-for-serbias-future-development/vest">Tanjug</a>). Vučić's press office relayed his remark that the GPAI chair was "magnificent news for Serbia" (<a href="https://www.telegraf.rs/amp/english/3850639-vucic-announced-excellent-news-serbia-to-chair-global-partnership-on-artificial-intelligence">Telegraf</a>).</p>
+<p>The ChatGPT episode cast the leader as the competent planner. Pro-government Novosti reported he was furious that ministers' 2030 and 2035 drafts were ChatGPT-made, and would write the plan himself (<a href="https://vreme.com/?p=4972858">Vreme</a>; <a href="https://n1info.rs/english/news/vucic-furious-over-chatgpt-plans/">N1 EN</a>). Opposition politicians called it staged theatre that worked on his voters (<a href="https://n1info.rs/vesti/aleksandar-vucic-vestacka-inteligencija-plan-igrokaz-vlada-srbije/">N1/Danas</a>).</p>
+<p>Prime ministers were marginal. Macut appears on one day in 19 months of office in the corpus, as predicted for a figurehead (<a href="https://europeanwesternbalkans.com/2025/04/07/doctor-who-vucics-new-pm-will-fade-into-irrelevance/">EWB</a>).</p>
+<p>Vučić also authored an AI article that Modi praised publicly (<a href="https://www.thestatesman.com/tag/ai-cooperation-india-serbia">The Statesman</a>). Mali amplified robot announcements on Instagram alongside the president's (<a href="https://n1info.rs/vesti/vucic-do-15-jula-pocecemo-sa-proizvodnjom-humanoidnih-robota-u-srbiji/">N1</a>).</p>
+<h3 id="spectacle-and-substitution">Spectacle and substitution</h3>
+<p><strong>Srbija 2030–2035.</strong> Vučić presented the programme on 7 March 2026 after a humanoid robot greeted him (<a href="https://www.021.rs/story/Info/Srbija/437003/Srbija-2030-2035-Mir-fabrika-dronova-1000-covekolikih-robota-10000-pasa-robota-plata-1700-evra.html">021</a>). It promised 1,000 humanoid robots and 10,000 robot dogs, with a first factory by September. Jovanović added two state data centres, more than 2,000 GPUs by 2030 and 1 GW by 2035 (<a href="https://n1info.rs/biznis/vucic-strategija-srbija-2035/">N1</a>).</p>
+<p>The 8,000 AI-industry jobs by 2030 had been announced in February (<a href="https://www.021.rs/info/srbija/433991/vucic-sa-humanoidnim-robotima-jos-sam-kolo-da-nauce-da-igraju">021</a>). Vučić himself noted that many saw the plan as keeping his government in power to 2030–35 (<a href="https://n1info.rs/biznis/vucic-strategija-srbija-2035/">N1</a>). Beta found recycled projects and robot factories that "strike many as promotional gimmicks aimed at voters" (<a href="https://eualive.net/?p=12782">EUalive</a>).</p>
+<p><strong>Moving targets.</strong> Brnabić's 2020 programme promised an average wage of EUR 900 by 2025 (<a href="https://insajder.net/najvaznije-vesti/ekspoze-ane-brnabic-vlada-ekonomskog-i-politickog-kontinuiteta">Insajder</a>). The 2026 plan resets targets to EUR 1,320 in 2030 and EUR 1,700 in 2035 (<a href="https://www.srbija.gov.rs/vest/en/271892/serbias-key-goal-in-coming-period-to-preserve-peace-stability.php">Gov</a>). One columnist argued the new horizons push unmet promises out of view; reportedly the ChatGPT drafts were more realistic (<a href="https://nova.rs/vesti/drustvo/milan-culibrk-srbija-2035-vestacka-inteligencija-i-prirodna-glupost/">Nova</a>).</p>
+<p><strong>Health and geography.</strong> In New Delhi Vučić promised AI-read MRI results in 14 minutes instead of a 14–21-day wait (<a href="https://www.b92.net/biz/srbija/vesti/208588/vucic-iz-nju-delhija-do-kraja-godine-stize-treci-superkompjuter-u-kragujevac-prepoznali-smo-vaznost-ai/vest">B92</a>). The promise answers a service-delivery grievance with a technological shortcut rather than staffing or reform (inference).</p>
+<p>In Ankara he named Dimitrovgrad, Leskovac, Sombor and Kikinda as candidate sites for data factories (<a href="https://www.b92.net/biz/srbija/vesti/207282/vucic-iz-ankare-kupicemo-jos-superkompjutera-poredimo-se-sa-najmocnijim-zemljama/vest">B92</a>). Naming towns localises a national promise for local audiences (inference).</p>
+<p><strong>Unanswered questions.</strong> N1 asked the Office for IT and the data centre about electricity use, prices and revenue; none had answered by publication (<a href="https://n1info.rs/vesti/superkompjuter-u-kragujevcu-koliko-struje-trosi-i-ko-placa-cenu-digitalne-buducnosti/">N1</a>). Vučić meanwhile said the centre earned about EUR 500,000 a month from tenants (same source). Promotional figures flowed while accountability questions stalled (inference).</p>
+<p><strong>Military and party spectacle.</strong> Vučić promised "thousands of armed robots" at the next military parade (<a href="https://www.tanjug.rs/english/economy/227131/vucic-serbia-could-start-producing-humanoid-robots-this-year/vest">Tanjug</a>). In Ankara he spoke of large military units of robots (<a href="https://www.b92.net/biz/srbija/vesti/207282/vucic-iz-ankare-kupicemo-jos-superkompjutera-poredimo-se-sa-najmocnijim-zemljama/vest">B92</a>). By mid-2026 humanoid robots danced the kolo at an SNS rally (<a href="https://vreme.com/razno/sajber-caci-i-pepa-prase/">Vreme</a>).</p>
+<p>An AI-fabricated "photo" of the June 2026 SNS rally circulated, showing an invented river (<a href="https://n1info.rs/vesti/miting-sns-vestacka-inteligencija-jelena-karleusa-reka/">N1</a>). Police estimated 207,000 attendees, against 32,500 from an independent counting project (same source).</p>
+<p><strong>Substitution.</strong> AI frames appeared beside accountability topics. In July 2023 Brnabić pitched Serbia as a European AI-investment hub.</p>
+<p>In the same interview she said she would skip parliament's session on government responsibility for the May mass shootings (<a href="https://n1info.rs/biznis/brnabic-srbija-da-bude-evropski-centar-za-investicije-za-vestacku-inteligenciju/">N1</a>). In December 2024 Vučić said opponents used AI to doctor footage of a student-support rally (<a href="https://n1info.rs/vesti/vucic-o-skupu-u-sava-centru-vestackom-inteligencijom-dodavali-kriminalce-i-krezube/">N1</a>).</p>
+<p>The promises also displaced economic bad news. In March 2026 about 500 IT jobs disappeared in ten days, after the state ended an IT hiring incentive in 2025 (<a href="https://n1info.rs/biznis/talas-otkaza-u-it-sektoru-srbije/">N1</a>).</p>
+<p>This came weeks after the 8,000-AI-jobs pledge; the losses roughly equal its 500-job starting point (inference). Expo 2027, the stage for AI summits and GITEX AI, had been exempted from procurement rules (<a href="https://freedomhouse.org/country/serbia/nations-transit/2024">NIT 2024</a>; <a href="https://n1info.rs/biznis/srbija-domacin-sajma-gitex-ai-serbia-2027-u-okviru-expo-izlozbe-u-beogradu/">N1</a>).</p>
+<p><strong>"Sovereign AI".</strong> Sovereignty language intensified during the crisis. Vučić warned in New Delhi that countries without their own infrastructure lose sovereignty and data control (<a href="https://vreme.com/?p=4974765">Vreme</a>). Jovanović spoke of digital sovereignty (<a href="https://n1info.rs/biznis/jovanovic-srbija-jaca-svoju-poziciju-u-oblasti-vestacke-inteligencije-rekordan-izvoz-ai-usluga/">N1</a>), Macut of Cyrillic in AI systems (<a href="https://www.srbija.gov.rs/vest/en/276422/preserving-cultural-heritage-serbian-language-in-digital-era.php">Gov</a>), Čadež of sovereign cloud (<a href="https://n1info.rs/magazin/scitech/cadez-suvereni-klaud-temelj-za-bezbednu-primenu-ai/">N1</a>).</p>
+<p>Procurement tells a different story. The platform began with a Huawei grant (<a href="https://www.ite.gov.rs/vest/en/373/the-office-for-it-and-egovernment-establishes-a-national-platform-for-the-development-of-artificial-intelligence.php">ITE</a>). Its hardware is Nvidia's, the third machine is French Eviden with Mistral models (<a href="https://www.021.rs/info/srbija/406204/srbija-kupuje-superkompjuter-za-50-miliona-evra">021</a>), and the robots are Chinese (<a href="https://www.tanjug.rs/english/economy/227131/vucic-serbia-could-start-producing-humanoid-robots-this-year/vest">Tanjug</a>).</p>
+<p>In autumn 2026 a caretaker foreign minister signed a US-led AI partnership although Serbia had joined a Chinese-led AI body (<a href="https://n1info.rs/vesti/ponos-vlast-potpisala-dve-konkurentske-ai-inicijative-americku-i-kinesku/">N1</a>). Weeks earlier the US chargé d'affaires had urged Serbia to pick trustworthy partners (<a href="https://n1info.rs/vesti/titolo-pozvao-srpske-privrednike-na-saradnju-sa-sad-u-razvoju-vestacke-inteligencije/">N1</a>). "Sovereignty" works more as a national-identity frame than as a procurement rule (inference).</p>
+<h3 id="instruments-of-control-cross-reference-ch.-9">Instruments of control (cross-reference ch. 9)</h3>
+<p>Chapter 9 treats these in depth; the summary here only registers the indicator. Most documented harms come from tools that are not AI proper (spyware, phone forensics, the rule-based Social Card); the evidence for AI-proper surveillance (FindFace, NeoFace) rests on BIRN reporting citing MUP sources and vendor statements, without official confirmation (chapter 9). Huawei's Safe City plan foresaw 1,000 cameras with facial recognition at 800 Belgrade locations (<a href="https://foreignpolicy.com/2019/06/18/big-brother-comes-to-belgrade-huawei-china-facial-recognition-vucic/">Foreign Policy 2019</a>). A later plan foresaw 8,100 cameras without prior public debate (<a href="https://sharefoundation.info/wp-content/uploads/AI-in-SEE-Comparative-Readiness-Overview.pdf">SHARE</a>).</p>
+<p>At the 2021 platform opening, Vučić announced a Kragujevac facility for police, BIA and Army data (<a href="https://www.slobodnaevropa.org/a/srbija-vestacka-inteligencija-it/31596038.html">RSE</a>). Amnesty found spyware used against journalists and activists (<a href="https://freedomhouse.org/country/serbia/freedom-world/2025">FH 2025</a>). The draft AI law exempts security agencies and caps fines at RSD 2 million, about EUR 17,000 (<a href="https://n1info.rs/vesti/filipovic-stevanovic-zakon-o-ai-problematicni-delovi/">N1/NUNS</a>). That cap is the general maximum fine for a legal entity under the Law on Misdemeanours, Art. 39 (<a href="https://www.paragraf.rs/propisi/zakon_o_prekrsajima.html">Paragraf</a>). The EU AI Act likewise excludes military, defence and national-security uses (<a href="https://www.euaiact.com/article/2">EU AI Act, Art. 2</a>); the concern is whether the draft's security exemption reaches further, for example to police systems (inference).</p>
+<p>Documented synthetic-media cases involve pro-government broadcasters and the police.</p>
+<p>TV Pink ran AI-faked videos of opposition leaders in 2023, which Vučić condemned (<a href="https://n1info.rs/vesti/vucic-o-zloupotrebi-vestacke-inteligencije-na-pinku-to-ne-sme-da-se-radi/">N1</a>). TV Happy ran unlabelled AI newsreaders in 2026 (<a href="https://n1info.rs/vesti/uns-tv-hepi-oznacila-ai-spikere-u-dnu-ekrana-tokom-najave-i-odjave-vesti/">N1/UNS</a>). N1 headlines also reported an AI-generated police wanted poster and AI misuse of a former police commander's likeness (<a href="https://n1info.rs/tag/vestacka-inteligencija/12/">N1 tag, p.12</a>; <a href="https://n1info.rs/tag/vestacka-inteligencija/15/">p.15</a>).</p>
+<p>In the informational-autocrat model, control and legitimation are complements rather than alternatives (<a href="https://www.aeaweb.org/articles?id=10.1257/jep.33.4.100">Guriev &amp; Treisman 2019</a>). The Kragujevac complex illustrates this: one site was presented as a public AI resource and as a store for security-service data (inference).</p>
+<h3 id="counter-indicators">Counter-indicators</h3>
+<p><strong>Delivered hardware.</strong> The National AI Platform opened in December 2021 on an Nvidia system costing about EUR 2m (<a href="https://www.slobodnaevropa.org/a/srbija-vestacka-inteligencija-it/31596038.html">RSE</a>). It served 35 institutions and 33 startups by 2024 (<a href="https://www.parlament.gov.rs/National_Assembly_Speaker_at_Public_Debate_on_2024-2030_Artificial_Intelligence_Development_Strategy_Proposal.49353.537.html">Parliament</a>), and about 80 entities by late 2025 (<a href="https://www.b92.net/lokal/kragujevac/drustvo/182348/u-toku-instaliranje-drugog-superkompjutera-u-drzavnom-data-centru/vest">B92</a>).</p>
+<p>An upgrade said to be seven times faster went live on 30 April 2026, alongside two new 4 MW modules for a stated total of 14 MW (chapter 5) (<a href="https://www.021.rs/info/srbija/442118/pusten-u-rad-novi-superkompjuter-u-data-centru-u-kragujevcu-bice-potrebne-dodatne-kolicine-struje">021</a>). Over 500 projects ran on the systems by August 2026 (<a href="https://biznis.rs/vesti/srbija/srbija-ubrzava-primenu-vestacke-inteligencije-ai-uskoro-zakazuje-i-termine-za-pasose/">Biznis.rs</a>). The upgrade had been promised for early 2025 and then for mid-2025, so it arrived about 10 to 15 months late (chapter 15, entries L30 and L38); the EUR 30m supercomputer Brnabić promised for end-2025 is the Bull system, still undelivered (<a href="https://www.tanjug.rs/english/economy/70171/brnabic-serbia-to-invest-around-70-mln-euros-in-ai-by-2027/vest">Tanjug</a>).</p>
+<p><strong>Institutions and research.</strong> The government founded the AI institute (IVI) in 2021 (<a href="https://biznis.rs/vesti/osnovan-institut-za-vestacku-inteligenciju/">Biznis.rs</a>; <a href="https://www.021.rs/novi-sad/vesti/272255/institut-za-vestacku-inteligenciju-uskoro-u-novom-sadu-buduci-protocni-bojler-za-talente">021</a>). It had 48 researchers by 2024 (<a href="https://www.novosti.rs/srbija/vesti/1337823/racunari-otimaju-posao-strucni-skup-ntp-novi-sad-posvecen-vestackoj-inteligenciji">Novosti</a>) and translation tools for 53 languages (<a href="https://n1info.rs/biznis/naled-srbija-ulaze-100-miliona-evra-u-razvoj-vestacke-inteligencije/">N1</a>). Jovanović said its mammography software already assisted radiologists in 2025 (<a href="https://www.b92.net/biz/srbija/vesti/136554/stize-superkompjuter-radnici-ce-u-srbiji-doznake-za-bolovanje-slati-elektronski/vest">B92</a>).</p>
+<p><strong>Competitive allocation.</strong> The Science Fund's AI programme used 623 international evaluators (<a href="https://www.srbija.gov.rs/vest/en/148068/serbia-to-get-strategy-for-artificial-intelligence-soon.php">Gov</a>). Its 12 funded AI projects were worth EUR 2.21m, against EUR 2.4m announced (chapter 6) (<a href="https://www.slobodnaevropa.org/a/veštačka-inteligencija-u-praksi-srbije/31165795.html">RSE 2021</a>). Larger items were bilateral deals: a USD 13m Chinese grant, announced but with delivery not verified, and a EUR 50m Eviden contract under a France–Serbia agreement (<a href="https://www.021.rs/info/srbija/406204/srbija-kupuje-superkompjuter-za-50-miliona-evra">021</a>). Competitive AI calls nonetheless grew from about EUR 3.6m in 2020–22 to about EUR 35m committed in 2023–26, roughly tenfold (chapter 15; inference).</p>
+<p><strong>Independent recognition.</strong> World Bank staff report Serbia rising from 51st in 2020 into the GovTech top 10 (<a href="https://pubt.io/view/5E8D282B052EDB3BBA5494A1A384BB8B165EF1ED">World Bank op-ed</a>). They credit an AI assistant with 200,000 interactions in two months and 18% fewer staff inquiries (same source). The Bank's own GTMI page calls the index not a ranking, so this top-10 framing is the same one the government used (<a href="https://www.worldbank.org/content/programs/govtech/en/gtmi-2025-update.html">WB GTMI 2025</a>). The Office for IT later reported over 357,000 conversations by August 2026 and 77% positive user ratings, a self-reported figure (<a href="https://www.ai.gov.rs/vest/sr/2527/jovanovic-ai-asistent-na-portalu-euprava-u-sluzbi-gradjana.php">ai.gov.rs, 6 Aug 2026</a>). GPAI admitted Serbia by consensus, under stated membership criteria, in 2022 (<a href="https://biznis.rs/vesti/srbija/srbija-postala-clanica-globalnog-partnerstva-za-vestacku-inteligenciju/">Biznis.rs</a>).</p>
+<p><strong>Institutional timeliness.</strong> The new AI strategy was promised by mid-2024 (<a href="https://biznis.rs/vesti/srbija/izrada-nove-strategije-razvoja-ai-u-toku-ocekuje-se-njeno-usvajanje-do-polovine-2024/">Biznis.rs</a>). It was still pending in December 2024 (<a href="https://srbija.gov.rs/vest/en/238528/serbia-seeks-best-possible-starting-position-in-new-industrial-revolution.php">Gov</a>) and was reported adopted in early 2025 (<a href="https://mfa.gov.rs/en/press-service/statements/djuric-serbia-strong-free-and-open-business">MFA</a>).</p>
+<p>The AI law, due under the Reform Agenda by December 2025 (chapter 4), existed only as a working draft presented in June 2026 (<a href="https://n1info.rs/vesti/filipovic-stevanovic-zakon-o-ai-problematicni-delovi/">N1/NUNS</a>). Slippage of months for most deliverables, but over a year for the AI law and over three years for the AI Council, suggests a functioning but overpromising bureaucracy (inference).</p>
+<p><strong>Private capability.</strong> Orion Telekom opened what it calls the region's first commercial sovereign AI factory in February 2026. It also proposed a EUR 800m national AI factory (<a href="https://n1info.rs/biznis/pks-i-orion-telekom-pokrecu-srpski-poslovni-ai-model-sa-kompanijom-nvidia/">N1</a>). PKS launched nine AI-assisted services for firms in 2025 (<a href="https://biznis.rs/vesti/pks-predstavila-devet-novih-ai-servisa-za-privredu/">Biznis.rs</a>).</p>
+<p><strong>Public-sector use.</strong> The AI booking assistant promised for end-September 2026 went live on 2 November (<a href="https://biznis.rs/vesti/srbija/srbija-ubrzava-primenu-vestacke-inteligencije-ai-uskoro-zakazuje-i-termine-za-pasose/">Biznis.rs</a>; <a href="https://n1info.rs/vesti/u-srbiji-omoguceno-podnosenje-zahteva-za-izdavanje-licne-karte-uz-pomoc-vestacke-inteligencije/">N1</a>). By June 2026, 1,500 civil servants had Copilot training (<a href="https://n1info.rs/vesti/kancelarija-za-it-zavrsena-obuka-1500-drzavnih-sluzbenika-za-upotrebu-microsoft-alata-ai/">N1</a>). Legal scholars still find AI use in administration limited and the ethics guidelines non-binding (<a href="https://ijpl.eu/wp-content/uploads/2025/04/15.-SERBIA_Milenkovic_Vracar_Pesteric_FINAL_IJPL.pdf">Milenković et al. 2025</a>).</p>
+<p><strong>Adoption.</strong> Eurostat data put generative-AI use among Serbians aged 16–24 at 47%.</p>
+<p>That trails Bosnia and Herzegovina (65.4%), Croatia (58.2%) and Bulgaria (50%) (<a href="https://n1info.rs/magazin/scitech/vestacku-inteligenciju-u-srbiji-koristi-47-odsto-mladih-izmedju-16-i-24-godine/">N1</a>). In 2023 only a third of citizens had basic digital skills (<a href="https://vreme.com/drustvo/srbija-ce-koristiti-ai-za-predvidi-bolesti-u-zemlji-i-jos-mnoga-ozbiljna-cuda/">Vreme</a>). By 2025 the share was 42.0% (chapter 11). A free agricultural AI platform has 25,000 registrants but about 100 regular advanced users (<a href="https://n1info.rs/biznis/vestacka-inteligencija-ai-u-poljoprivredi-srbija-eu/">N1</a>).</p>
+<h3 id="interim-assessment">Interim assessment</h3>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 52%" />
+<col style="width: 27%" />
+</colgroup>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Main evidence</th>
+<th>Interim reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Announcement inflation</td>
+<td>EUR 70m by 2027, EUR 100m by 2026, robots, 1 GW; slipped supercomputer dates</td>
+<td>Deferred to ch. 15</td>
+</tr>
+<tr>
+<td>2 Prestige signalling</td>
+<td>42 prestige claims, 62% domestic; "39th, top 20%" repeated after correction; an OECD case box (Box 29) presented as a top-nine ranking; the GPAI rotation presented as recognition</td>
+<td>Supported</td>
+</tr>
+<tr>
+<td>3 Personalisation</td>
+<td>Vučić's share of coded claims 23% to 46% after Nov 2024, but of speaker-days only 22% to 29%; the rise comes from five appearances in Feb–Mar 2026; explicit crediting of his "vision"</td>
+<td>Supported only for Feb–Mar 2026</td>
+</tr>
+<tr>
+<td>4 Timing</td>
+<td>No pre-election clustering; claim rates fell in the 15 months after the canopy collapse, then one burst in Feb–Mar 2026; search recency inflates recent counts</td>
+<td>Not supported for elections or the crisis; a pre-campaign burst in early 2026</td>
+</tr>
+<tr>
+<td>5 Spectacle and substitution</td>
+<td>Robots, military robot units, ChatGPT episode, moving targets, AI beside accountability topics</td>
+<td>Supported, mainly Feb–Mar 2026</td>
+</tr>
+<tr>
+<td>6 Instruments of control</td>
+<td>Safe City cameras, security-agency exemption, pro-government synthetic media</td>
+<td>Present, mostly non-AI tools; see ch. 9</td>
+</tr>
+<tr>
+<td>Counter-indicators</td>
+<td>Working compute, IVI, e-government AI, GovTech top 10; competitive calls grown from a small base; low diffusion</td>
+<td>Real but modest capability</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two registers of AI talk are visible, but the break is later and narrower than a crisis story suggests. From 2019 to 2023 a technocratic register dominated: Brnabić, strategies, institutes and partly verifiable firsts. A legitimation register, with Vučić, robots, sovereignty and rankings repeated past their evidential basis, appears mainly in February–March 2026: about 15 months after the canopy collapse and seven months before the snap election, around the Srbija 2030–2035 launch and Vučić's trips abroad (inference).</p>
+<p>Several alternative explanations deserve weight. Governments everywhere talked more about AI after ChatGPT, GPAI duties forced statements, Expo 2027 created a showcase calendar, and search engines surface recent statements more easily, so a convenience corpus over-represents 2026 (chapter 17). None of these explains why rankings were repeated after correction. The concentration of credit on Vučić, by contrast, does not survive counting speaker-days instead of claims.</p>
+<p>The hypothesis would be weakened if adoption and competitive funding had grown in step with the talk. Measured from 2021 they did: firm adoption rose about nineteen-fold and competitive AI funding (calls committed or awarded) about tenfold, against a roughly six-fold rise in coded AI talk (ch. 10, 15; inference). Measured against the 2026 pledges of gigawatts, 2,000 GPUs and robot industries, delivery is small. The test therefore cuts both ways and does not settle the question on its own.</p>
+<p>Capability was built in both periods, but on a small scale relative to the 2026 pledges. Whether talk outran delivery depends on the baseline: measured from 2021 it did not; measured against the February–March 2026 pledges it did (inference). The final weighing awaits chapter 15's promise ledger and spending data.</p>
+<h3 id="verdict">Verdict</h3>
+<p><strong>Mixed.</strong> Under SNS, AI policy built a small but real capability and was oversold in its communication. Clear legitimation use appears in two places: prestige claims that outran their sources, and a burst of unfunded pledges in February–March 2026. The other indicators are null, ambiguous or concern tools that are not AI. The verdict is a judgement on a three-point scale (capability-led, mixed, legitimation-led); it gives communication, delivery and control evidence roughly equal weight, but no weights or thresholds were set in advance. It was revised from "mixed, leaning to legitimation" after an adversarial re-analysis of the statement corpus, the ledger and the money data (chapter 17).</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 52%" />
+<col style="width: 27%" />
+</colgroup>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Finding</th>
+<th>Bearing on the hypothesis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Announcement inflation</td>
+<td>Of 33 checkable promises, 25 were delivered in some form and 10 on time, about half of them not state deliverables (export forecasts, a rank, the GPAI rotation); median delay about 7 months; none of the six resolved software, law or strategy promises arrived on time, and five more are pending (ch. 15). Ten of 33 on time is close to ordinary base rates for government technology projects (inference)</td>
+<td>Weak: hardware arrives late but arrives; governance instruments lag more, some by over a year</td>
+</tr>
+<tr>
+<td>1b Money</td>
+<td>About EUR 105M committed to AI-specific items (EUR 117M with an unverified 2021 Chinese grant), of which about EUR 24M is delivered or awarded; about 70% was committed in 2025–26 and much is not yet due; of commitments made by end-2024, about two-thirds was delivered or awarded (ch. 15)</td>
+<td>Not diagnostic: the gap is mostly timing</td>
+</tr>
+<tr>
+<td>2 Prestige signalling</td>
+<td>"39th, top 20%" repeated after the source was corrected to 40th and across a change of method; an OECD report featuring the platform in one box among 1,084 initiatives presented as "one of nine leading countries"; GPAI chair roles presented at home as presiding over an OECD body; IMF AI Preparedness Index 51st of 165 (ch. 5, 7, 14)</td>
+<td>Supports</td>
+</tr>
+<tr>
+<td>3 Personalisation</td>
+<td>Vučić's share of coded claims rose from 23% to 46% after November 2024, but his share of speaker-days only from 22% to 29% (not significant); the rise comes from five appearances in February–March 2026 (ch. 14)</td>
+<td>Supported only for February–March 2026</td>
+</tr>
+<tr>
+<td>4 Timing</td>
+<td>No clustering before elections; claim rates fell in the 15 months after the canopy collapse; one burst in February–March 2026, partly inflated by search recency (ch. 14)</td>
+<td>Not supported for elections or the crisis</td>
+</tr>
+<tr>
+<td>5 Spectacle and substitution</td>
+<td>Humanoid robots, robot dogs, 1 GW of data centres, 2,000+ GPUs and a "sovereign" LLM announced or restated in February–March 2026 without published budgets; national plan drafts reportedly written with ChatGPT (ch. 2, 14, 15)</td>
+<td>Supports, for early 2026</td>
+</tr>
+<tr>
+<td>6 Instruments of control</td>
+<td>Face-recognition-capable cameras, with police impact assessments found non-compliant (2019, 2020) or returned (2023); spyware and phone extraction against activists; bot networks removed by Twitter (2020) and Meta (2022); automated welfare exclusions (ch. 2, 9)</td>
+<td>Present, but mostly non-AI tools</td>
+</tr>
+<tr>
+<td>Counter-indicators</td>
+<td>80 GPUs in service, used by 76–90 entities; an AI Institute with 60+ staff (its own figure) and EU grants; AI-tagged publications up 26–89% depending on the tagging scheme; competitive Science Fund calls; enterprise AI use up from 0.9% (2021) to 17.2% (2026, RZS) (ch. 5, 6, 10)</td>
+<td>Real but modest capability; adoption gains come mostly from off-the-shelf tools (inference)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Three findings decide the verdict. First, prestige claims outran their sources: rankings were repeated after correction, and an OECD case box was presented as a top-nine ranking. Second, the largest pledges came in one burst in February–March 2026 without published budgets, while measured delivery followed a slower, older track. Third, against that, delivery on commitments made before 2025 was substantial (about two-thirds of the money delivered or awarded, compute in service, research output growing), and the quantitative tests of timing and personalisation are null or fragile. Serbia's Oxford Insights profile, strong on Policy Capacity (100) and weak on Development and Diffusion (35.78), is common in the region and does not discriminate between the readings.</p>
+<p>The strong form of the hypothesis, AI as nothing but propaganda, is rejected. Compute exists and is used, the AI Institute publishes and wins EU grants, and the public administration runs one generative AI assistant at scale (over 357,000 conversations, self-reported) and a few smaller ones. The weaker form, that AI served legitimation first and capability second, is supported only for the communication of rankings and roles and for the early-2026 pledges, not for AI policy as a whole. Capability lagged the claims in size more than in time: late deliveries arrived a median of about seven months after their deadlines; the AI Council came more than three years late and the draft AI law about a year and a half late, while the 2025–30 action plan and the law itself are still missing; the 2026 pledges exceed installed capacity 25- to 70-fold (ch. 15).</p>
+<p>The government's own case deserves a fair statement. A small middle-income state cannot outspend larger peers. Serbia's 2025 firm adoption was above Romania, Poland, Bulgaria and Greece (ch. 10); in the corrected 2025 Oxford Insights index it ranks 40th, above Greece, Romania, Bulgaria and Croatia; its 2023–26 commitments roughly match the EUR 70–100M pledged; its large loans come from official lenders, the World Bank and the French Treasury, on long terms and with lender conditionality (ch. 7); and World Bank staff placed it in the GovTech top ten. The evidence answers that no investment attributable to the GPAI role was traced (ch. 7), that most 2025–26 commitments are not yet delivered (ch. 15), and that the GovTech index measures digital-government maturity rather than AI use (ch. 9).</p>
+<p><strong>AI and the 2026 defeat.</strong> The February–March 2026 burst of AI pledges preceded a 623,094-vote defeat on 25 October 2026 (ch. 2). AI was not a campaign theme for either side; it entered the campaign only as alleged manipulation, including a reportedly AI-generated video against a Studentska lista candidate (ch. 9). Whatever legitimation value the AI narrative had, it did not prevent the loss of the election (inference).</p>
+<p>Confidence is low to moderate. The statement corpus is a convenience sample whose recent items are easier to find, the money data are mostly commitments rather than disbursements, there is no comparator country for how other governments talk about AI, and no causal link from state measures to firm adoption can be identified; the global generative-AI wave explains much of the rise in adoption (ch. 10). The legitimation evidence is qualitative and concentrated in early 2026; the quantitative instruments are null or ambiguous.</p>
+<h3 id="sources-12">Sources</h3>
+<p><strong>Index reports and data</strong></p>
+<ul>
+<li><p><a href="https://nsp.nanet.go.kr/nsp-data/plan/doc/20260223/202602231041504921.pdf">Oxford Insights, Government AI Readiness Index 2025, corrected Jan 2026 (via National Assembly Library of Korea)</a></p></li>
+<li><p><a href="https://www.digdir.no/sites/sogn/files/2024-03/GovernmentAIReadinessIndex2023.pdf">Oxford Insights, Government AI Readiness Index 2023</a></p></li>
+<li><p><a href="https://www.digdir.no/sites/sogn/files/2023-08/Government_AI_Readiness_2022.pdf">Oxford Insights, Government AI Readiness Index 2022</a></p></li>
+<li><p><a href="https://oxfordinsights.com/wp-content/uploads/2023/11/AIReadinessReport.pdf">Oxford Insights, Government AI Readiness Index 2020</a></p></li>
+<li><p><a href="https://complexdiscovery.com/government-ai-readiness-index-2025-eastern-europes-quiet-rise/">ComplexDiscovery, GARI 2025: Eastern Europe's quiet rise</a></p></li>
+<li><p><a href="https://www.imf.org/external/datamapper/api/v1/AI_PI/SRB/HRV/SVN/MKD/MNE/BIH/ALB/HUN/ROU/BGR">IMF DataMapper API, AI Preparedness Index 2023</a></p></li>
+<li><p><a href="https://www.tortoisemedia.com/intelligence/global-ai/">Tortoise Media, Global AI Index</a></p></li>
+<li><p><a href="https://rfos.fon.bg.ac.rs/handle/123456789/2913">Gušavac Andrić et al. 2024, GARI weighting framework</a></p></li>
+<li><p><a href="https://pubt.io/view/5E8D282B052EDB3BBA5494A1A384BB8B165EF1ED">Pontara &amp; Peixoto (World Bank), Serbia's Quiet Digital Transformation, 2026</a></p></li>
+<li><p><a href="https://www.worldbank.org/content/programs/govtech/en/gtmi-2025-update.html">World Bank, GovTech Maturity Index 2025 update</a></p></li>
+<li><p><a href="https://oecd-opsi.org/publications/trends-2023/">OECD-OPSI and MBRCGI, Global Trends in Government Innovation 2023 (Box 29)</a></p></li>
+<li><p><a href="https://freedomhouse.org/country/serbia/freedom-world/2025">Freedom House, Freedom in the World 2025: Serbia</a></p></li>
+<li><p><a href="https://freedomhouse.org/country/serbia/nations-transit/2024">Freedom House, Nations in Transit 2024: Serbia</a></p></li>
+</ul>
+<p><strong>Theory and comparative literature</strong></p>
+<ul>
+<li><p><a href="https://www.aeaweb.org/articles?id=10.1257/jep.33.4.100">Guriev &amp; Treisman 2019, Informational Autocrats, JEP</a></p></li>
+<li><p><a href="https://www.journalofdemocracy.org/articles/elections-without-democracy-the-rise-of-competitive-authoritarianism/">Levitsky &amp; Way 2002, Elections Without Democracy, JoD</a></p></li>
+<li><p><a href="https://link.springer.com/book/10.1007/978-3-030-22149-2">Bieber 2020, The Rise of Authoritarianism in the Western Balkans</a></p></li>
+<li><p><a href="https://press.uchicago.edu/ucp/books/book/chicago/D/bo20836025.html">Jasanoff &amp; Kim 2015, Dreamscapes of Modernity</a></p></li>
+<li><p><a href="https://carnegieendowment.org/research/2019/09/the-global-expansion-of-ai-surveillance">Feldstein 2019, The Global Expansion of AI Surveillance, Carnegie</a></p></li>
+<li><p><a href="https://blogs.nvidia.com/blog/what-is-sovereign-ai/">NVIDIA, What is sovereign AI</a></p></li>
+<li><p><a href="https://ijpl.eu/wp-content/uploads/2025/04/15.-SERBIA_Milenkovic_Vracar_Pesteric_FINAL_IJPL.pdf">Milenković, Vračar &amp; Pešterić 2025, The Law of the Algorithmic State in Serbia</a></p></li>
+<li><p><a href="https://sharefoundation.info/wp-content/uploads/AI-in-SEE-Comparative-Readiness-Overview.pdf">SHARE Foundation, AI in SEE Comparative Readiness Overview</a></p></li>
+<li><p><a href="https://www.mondaq.com/new-technology/1521884/ai-regulation-and-development-in-serbia">Mondaq/Schoenherr, AI regulation and development in Serbia, 2024</a></p></li>
+</ul>
+<p><strong>Government and agency pages</strong></p>
+<ul>
+<li><p><a href="https://www.srbija.gov.rs/vest/en/146019/digitisation-way-to-create-richer-more-prosperous-society.php">Gov, 8 Oct 2019</a></p></li>
+<li><p><a href="https://www.ite.gov.rs/vest/en/373/the-office-for-it-and-egovernment-establishes-a-national-platform-for-the-development-of-artificial-intelligence.php">Office for IT, 5 Nov 2019</a></p></li>
+<li><p><a href="https://www.srbija.gov.rs/vest/en/148068/serbia-to-get-strategy-for-artificial-intelligence-soon.php">Gov, 29 Nov 2019</a></p></li>
+<li><p><a href="https://predsednik.rs/en/press-center/news/a-tour-of-the-exhibition-space-of-the-centre-for-robotics-and-artificial-intelligence-in-education">Predsednik.rs, 15 Jun 2020</a></p></li>
+<li><p><a href="https://www.srbija.gov.rs/vest/en/182122/environmental-protection-among-government-priorities.php">Gov, 7 Dec 2021</a></p></li>
+<li><p><a href="https://www.srbija.gov.rs/vest/en/197101/serbia-focused-on-new-investments-in-innovation-development.php">Gov, 15 Nov 2022</a></p></li>
+<li><p><a href="https://www.srbija.gov.rs/vest/en/198235/confirmation-of-serbias-work-so-far-in-field-of-artificial-intelligence.php">Gov, 29 Nov 2022</a></p></li>
+<li><p><a href="https://srbija.gov.rs/vest/en/201801/use-of-smart-technologies-necessary-for-social-progress.php">Gov, 13 Feb 2023</a></p></li>
+<li><p><a href="https://www.srbija.gov.rs/vest/en/203517/artificial-intelligence-important-for-future-further-growth-of-our-country.php">Gov, 20 Mar 2023</a></p></li>
+<li><p><a href="https://srbija.gov.rs/vest/en/209118/serbia-achieves-great-success-in-field-of-ict-digitalisation.php">Gov, 30 Jun 2023</a></p></li>
+<li><p><a href="https://srbija.gov.rs/vest/en/220239/serbia-will-chair-gpai-for-next-three-years.php">Gov, 8 Mar 2024</a></p></li>
+<li><p><a href="https://www.parlament.gov.rs/National_Assembly_Speaker_at_Public_Debate_on_2024-2030_Artificial_Intelligence_Development_Strategy_Proposal.49353.537.html">National Assembly, 11 Jul 2024</a></p></li>
+<li><p><a href="https://srbija.gov.rs/vest/en/238528/serbia-seeks-best-possible-starting-position-in-new-industrial-revolution.php">Gov, 3 Dec 2024</a></p></li>
+<li><p><a href="https://www.srbija.gov.rs/vest/en/238594/efforts-to-ensure-controlled-development-of-artificial-intelligence.php">Gov, 4 Dec 2024</a></p></li>
+<li><p><a href="https://mfa.gov.rs/en/press-service/statements/djuric-serbia-strong-free-and-open-business">MFA, 9 Feb 2025</a></p></li>
+<li><p><a href="https://srbija.gov.rs/vest/en/243139/serbia-dedicated-to-development-of-new-technologies.php">Gov, 11 Feb 2025</a></p></li>
+<li><p><a href="https://www.srbija.gov.rs/vest/en/271892/serbias-key-goal-in-coming-period-to-preserve-peace-stability.php">Gov, 7 Mar 2026</a></p></li>
+<li><p><a href="https://www.srbija.gov.rs/vest/en/276422/preserving-cultural-heritage-serbian-language-in-digital-era.php">Gov, 29 Apr 2026</a></p></li>
+<li><p><a href="https://www.mfa.rs/en/press-service/statements/djuric-aiability-2026-conference-serbia-will-continue-invest-knowledge-and-innovation">MFA, 30 Jun 2026</a></p></li>
+<li><p><a href="https://www.srbija.gov.rs/vest/en/290280/importance-of-maintaining-public-order-peace-on-election-day.php">Gov, 21 Oct 2026</a></p></li>
+<li><p><a href="https://www.srbija.gov.rs/vesti/en/129707/news.php">Gov, English news list</a></p></li>
+<li><p><a href="https://www.ai.gov.rs/vest/sr/2527/jovanovic-ai-asistent-na-portalu-euprava-u-sluzbi-gradjana.php">Office for IT (ai.gov.rs), 6 Aug 2026, eUprava AI assistant</a></p></li>
+<li><p><a href="https://www.parlament.gov.rs/upload/archive/files/lat/pdf/zakoni/14_saziv/101-26%20-%20Lat..pdf">National Assembly, Law 101-26 ratifying the France–Serbia loan agreement (lots and tranches)</a></p></li>
+<li><p><a href="https://www.paragraf.rs/propisi/zakon_o_prekrsajima.html">Law on Misdemeanours (Zakon o prekršajima), Art. 39, fines for legal entities (Paragraf)</a></p></li>
+</ul>
+<p><strong>Tanjug, Telegraf, Insajder, Kurir, Novosti, Beta</strong></p>
+<ul>
+<li><p><a href="https://www.tanjug.rs/english/economy/70171/brnabic-serbia-to-invest-around-70-mln-euros-in-ai-by-2027/vest">Tanjug, 22 Jan 2024</a></p></li>
+<li><p><a href="https://www.tanjug.rs/english/economy/73718/serbia-uae-sign-mou-on-development-and-application-of-ai/vest">Tanjug, 13 Feb 2024</a></p></li>
+<li><p><a href="https://www.tanjug.rs/english/economy/75285/naled-serbia-to-invest-100-mln-euros-in-ai-development-by-2026/vest">Tanjug, 22 Feb 2024</a></p></li>
+<li><p><a href="https://www.tanjug.rs/english/politics/99497/brnabic-ai-development-strategy-important-strategic-document-for-serbia/vest">Tanjug, 11 Jul 2024</a></p></li>
+<li><p><a href="https://www.tanjug.rs/english/economy/227131/vucic-serbia-could-start-producing-humanoid-robots-this-year/vest">Tanjug, 2 Feb 2026</a></p></li>
+<li><p><a href="https://www.tanjug.rs/english/politics/231360/vucic-we-must-build-infrastructure-for-greater-ai-use-and-change-education-system/vest">Tanjug, 19 Feb 2026</a></p></li>
+<li><p><a href="https://www.tanjug.rs/english/economy/236918/mali-presents-national-development-strategy-until-2035/vest">Tanjug, 12 Mar 2026</a></p></li>
+<li><p><a href="https://www.tanjug.rs/english/politics/262880/djuric-serbia-regional-leader-in-ai-development/vest">Tanjug, 30 Jun 2026</a></p></li>
+<li><p><a href="https://www.tanjug.rs/english/economy/264169/jovanovic-ai-important-for-serbias-future-development/vest">Tanjug, 6 Jul 2026</a></p></li>
+<li><p><a href="https://www.telegraf.rs/amp/english/3850639-vucic-announced-excellent-news-serbia-to-chair-global-partnership-on-artificial-intelligence">Telegraf, GPAI chair announcement</a></p></li>
+<li><p><a href="https://www.telegraf.rs/amp/english/4242328-vucic-serbia-is-among-top-20-percent-countries-in-terms-of-readiness-for-use-of-ai">Telegraf, annual press conference</a></p></li>
+<li><p><a href="https://www.telegraf.rs/english/3202049-this-is-the-future-of-serbia-vucic-visits-the-center-for-robotics-and-artificial-intelligence">Telegraf, robotics centre visit</a></p></li>
+<li><p><a href="https://insajder.net/najvaznije-vesti/ekspoze-ane-brnabic-vlada-ekonomskog-i-politickog-kontinuiteta">Insajder, Brnabić exposé, 28 Oct 2020</a></p></li>
+<li><p><a href="https://insajder.net/vesti/vucic-znacajno-je-da-budemo-deo-ere-vestacke-inteligencije-to-je-sansa-za-dalji-rast">Insajder, 17 Feb 2026</a></p></li>
+<li><p><a href="https://www.kurir.rs/vesti/politika/3700201/premijerka-brnabic-od-1-septembra-vestacka-inteligencija-u-nastavi">Kurir, 1 Jun 2021</a></p></li>
+<li><p><a href="https://www.kurir.rs/vesti/politika/4023287/premijerka-brnabic-u-proteklih-godinu-dana-svako-drugo-novo-radno-mesto-u-privredi-bilo-u-ikt-sektoru">Kurir, 3 Oct 2022</a></p></li>
+<li><p><a href="https://biznis.kurir.rs/amp/4188984/srbija-moze-da-bude-regionalni-lider-premijerka-brnabic-na-samitu-o-vestackoj-inteligenciji-i-inovacijama">Kurir, 30 Jun 2023</a></p></li>
+<li><p><a href="https://www.kurir.rs/vesti/politika/4310770/bice-jos-iznenadjenja-vucic-o-poseti-voznijaka-jos-ce-najznacajnijih-ljudi-sveta-zatraziti-srpski-pasos-jer-cene-politiku-srbije">Kurir, 8 Dec 2023</a></p></li>
+<li><p><a href="https://www.kurir.rs/vesti/politika/4343002/ana-brnabic-o-planu-srbija-2027-ceo-svet-ce-gledati-u-nas-za-tri-godine-i-pitace-se-kako-smo-pobedili-mnogo-vece-zemlje">Kurir, 20 Jan 2024</a></p></li>
+<li><p><a href="https://biznis.kurir.rs/info-biz/9582762/ministarka-begovic-sa-predsednikom-sdaia-o-saradnji-sa-sa-u-oblasti-vestacke-inteligencije">Kurir, 11 Feb 2025</a></p></li>
+<li><p><a href="https://www.kurir.rs/vesti/drustvo/9609886/dr-jovanovic-i-visnjic-potpisali-memorandum-o-razumevanju">Kurir, 11 Mar 2025</a></p></li>
+<li><p><a href="https://biznis.kurir.rs/amp/9874916/srbija-spremna-za-primenu-vestacke-inteligencije">Kurir, 31 Dec 2025</a></p></li>
+<li><p><a href="https://biznis.kurir.rs/amp/9931588/program-srbija-2030-2035-prioriteti-razvoja-i-ulaganja">Kurir, 5 Mar 2026</a></p></li>
+<li><p><a href="https://biznis.kurir.rs/amp/10042515/sinisa-mali-beograd-domacin-prvog-evropskog-samita-o-vestackoj-inteligenciji-gitex-serbia-2027">Kurir, 7 Jul 2026</a></p></li>
+<li><p><a href="https://www.novosti.rs/vesti/politika/1332962/brnabic-zavrsila-ucesce-svetskom-samitu-vlada-brojni-susreti-marginama-ucesce-panelu-buducnost-mobilnost">Novosti, 13 Feb 2024</a></p></li>
+<li><p><a href="https://www.novosti.rs/srbija/vesti/1337823/racunari-otimaju-posao-strucni-skup-ntp-novi-sad-posvecen-vestackoj-inteligenciji">Novosti, 27 Feb 2024</a></p></li>
+<li><p><a href="https://www.novosti.rs/drustvo/vesti/1407995/ministarka-begovic-glavnom-naucnom-savetnicom-premijera-kanade-monom-nemer">Novosti, 11 Sep 2024</a></p></li>
+<li><p><a href="https://betabriefing.com/news/politics/26853-vucic-says-will-discuss-military-industry-nuclear-energy-ai-at-april-8-meeting-with-macron-in-paris">Beta Briefing, 8 Apr 2024</a></p></li>
+</ul>
+<p><strong>B92, Biznis.rs, 021, Danas, Vreme, Nova, RSE</strong></p>
+<ul>
+<li><p><a href="https://www.b92.net/biz/srbija/vesti/53825/vucic-srbija-ce-razvijati-vestacku-inteligenciju/vest">B92, 30 Aug 2024</a></p></li>
+<li><p><a href="https://www.b92.net/biz/srbija/vesti/136554/stize-superkompjuter-radnici-ce-u-srbiji-doznake-za-bolovanje-slati-elektronski/vest">B92, 9 Jun 2025</a></p></li>
+<li><p><a href="https://www.b92.net/lokal/kragujevac/drustvo/182348/u-toku-instaliranje-drugog-superkompjutera-u-drzavnom-data-centru/vest">B92, 17 Nov 2025</a></p></li>
+<li><p><a href="https://www.b92.net/biz/srbija/vesti/194828/srbija-medju-top-20-najspremnijih-ekonomija-sveta-za-vestacku-inteligenciju/vest">B92, 31 Dec 2025</a></p></li>
+<li><p><a href="https://www.b92.net/english/business-economy/194834/serbia-ranks-among-the-top-20-of-the-worlds-most-prepared-economies-for-artificial-intelligence/vest">B92 English, 31 Dec 2025</a></p></li>
+<li><p><a href="https://www.b92.net/biz/srbija/vesti/207282/vucic-iz-ankare-kupicemo-jos-superkompjutera-poredimo-se-sa-najmocnijim-zemljama/vest">B92, 12 Feb 2026</a></p></li>
+<li><p><a href="https://www.b92.net/biz/srbija/vesti/208588/vucic-iz-nju-delhija-do-kraja-godine-stize-treci-superkompjuter-u-kragujevac-prepoznali-smo-vaznost-ai/vest">B92, 17 Feb 2026</a></p></li>
+<li><p><a href="https://www.b92.net/biz/srbija/vesti/255919/najbolji-smo-u-regionu-ali-evropa-je-druga-prica-evo-sta-kaze-vucic-o-razvoju-ai/vest">B92, 4 Aug 2026</a></p></li>
+<li><p><a href="https://biznis.rs/vesti/osnovan-institut-za-vestacku-inteligenciju/">Biznis.rs, 21 Mar 2021</a></p></li>
+<li><p><a href="https://biznis.rs/u-fokusu/institut-za-vestacku-inteligenciju-i-grad-beograd-dogovorili-saradnju-na-inovacijama/">Biznis.rs, 9 Nov 2021</a></p></li>
+<li><p><a href="https://biznis.rs/vesti/pustena-u-rad-nacionalna-platforma-za-vestacku-inteligenciju/">Biznis.rs, 6 Dec 2021</a></p></li>
+<li><p><a href="https://biznis.rs/vesti/srbija/srbija-postala-clanica-globalnog-partnerstva-za-vestacku-inteligenciju/">Biznis.rs, 28 Nov 2022</a></p></li>
+<li><p><a href="https://biznis.rs/vesti/srbija/srbija-u-devet-vodecih-zemalja-na-polju-primene-vestacke-inteligencije/">Biznis.rs, 13 Feb 2023</a></p></li>
+<li><p><a href="https://biznis.rs/vesti/srbija/izrada-nove-strategije-razvoja-ai-u-toku-ocekuje-se-njeno-usvajanje-do-polovine-2024/">Biznis.rs, 24 Feb 2024</a></p></li>
+<li><p><a href="https://biznis.rs/vesti/srbija/begovic-vestacka-inteligencija-potencijal-razvoja-ekonomije/">Biznis.rs, 4 Jun 2024</a></p></li>
+<li><p><a href="https://biznis.rs/vesti/srbija/brnabic-nova-strategija-razvoja-vestacke-inteligencije-medju-najvaznijim-dokumentima-srbije/">Biznis.rs, 11 Jul 2024</a></p></li>
+<li><p><a href="https://biznis.rs/vesti/predsedavanje-srbije-globalnom-inicijativom-za-ai-donece-nove-investicije/">Biznis.rs, 30 Aug 2024</a></p></li>
+<li><p><a href="https://biznis.rs/vesti/srbija/delegacija-pks-u-londonu-na-konferenciji-o-vestackoj-inteligenciji/">Biznis.rs, 30 Sep 2024</a></p></li>
+<li><p><a href="https://biznis.rs/vesti/srbija/cadez-u-2025-strateski-se-menjamo-prema-potrebama-privrede-i-globalnim-izazovima/">Biznis.rs, 20 Dec 2024</a></p></li>
+<li><p><a href="https://biznis.rs/vesti/pks-predstavila-devet-novih-ai-servisa-za-privredu/">Biznis.rs, 25 Jun 2025</a></p></li>
+<li><p><a href="https://biznis.rs/vesti/srbija/srbija-u-top-20-odsto-najspremnijih-ekonomija-sveta-za-ai/">Biznis.rs, 31 Dec 2025</a></p></li>
+<li><p><a href="https://biznis.rs/vesti/srbija/srbija-ubrzava-primenu-vestacke-inteligencije-ai-uskoro-zakazuje-i-termine-za-pasose/">Biznis.rs, 27 Aug 2026</a></p></li>
+<li><p><a href="https://www.021.rs/novi-sad/vesti/272255/institut-za-vestacku-inteligenciju-uskoro-u-novom-sadu-buduci-protocni-bojler-za-talente">021, 25 Apr 2021</a></p></li>
+<li><p><a href="https://www.021.rs/info/srbija/406204/srbija-kupuje-superkompjuter-za-50-miliona-evra">021, 6 Apr 2025</a></p></li>
+<li><p><a href="https://www.021.rs/info/srbija/433991/vucic-sa-humanoidnim-robotima-jos-sam-kolo-da-nauce-da-igraju">021, 2 Feb 2026</a></p></li>
+<li><p><a href="https://www.021.rs/story/Info/Srbija/437003/Srbija-2030-2035-Mir-fabrika-dronova-1000-covekolikih-robota-10000-pasa-robota-plata-1700-evra.html">021, 7 Mar 2026</a></p></li>
+<li><p><a href="https://www.021.rs/info/srbija/437509/srbija-ima-ambiciozne-ciljeve-u-oblasti-vestacke-inteligencije-direktor-ancelarije-za-it-objasnio-koje">021, 12 Mar 2026</a></p></li>
+<li><p><a href="https://www.021.rs/info/srbija/442118/pusten-u-rad-novi-superkompjuter-u-data-centru-u-kragujevcu-bice-potrebne-dodatne-kolicine-struje">021, 30 Apr 2026</a></p></li>
+<li><p><a href="https://www.danas.rs/dijalog/redakcijski-komentar/digitalni-ekspoze/">Danas, 30 Jun 2017</a></p></li>
+<li><p><a href="https://www.danas.rs/vesti/ekonomija/jovanovic-srbija-u-grupi-20-odsto-najspremnijih-zemalja-za-primenu-vestacke-inteligencije/">Danas, 4 Mar 2026</a></p></li>
+<li><p><a href="https://vreme.com/?p=4681871">Vreme, 18 Jan 2024</a></p></li>
+<li><p><a href="https://vreme.com/?p=4963940">Vreme, 31 Dec 2025</a></p></li>
+<li><p><a href="https://vreme.com/?p=4972858">Vreme, 11 Feb 2026</a></p></li>
+<li><p><a href="https://vreme.com/drustvo/srbija-ce-koristiti-ai-za-predvidi-bolesti-u-zemlji-i-jos-mnoga-ozbiljna-cuda/">Vreme, 18 Feb 2026</a></p></li>
+<li><p><a href="https://vreme.com/?p=4974765">Vreme, 19 Feb 2026</a></p></li>
+<li><p><a href="https://vreme.com/razno/sajber-caci-i-pepa-prase/">Vreme, 2 Jul 2026</a></p></li>
+<li><p><a href="https://nova.rs/vesti/drustvo/milan-culibrk-srbija-2035-vestacka-inteligencija-i-prirodna-glupost/">Nova, 19 Feb 2026</a></p></li>
+<li><p><a href="https://www.slobodnaevropa.org/a/veštačka-inteligencija-u-praksi-srbije/31165795.html">RSE, 24 Mar 2021</a></p></li>
+<li><p><a href="https://www.slobodnaevropa.org/a/srbija-vestacka-inteligencija-it/31596038.html">RSE, 6 Dec 2021</a></p></li>
+<li><p><a href="https://en.nuns.rs/?p=7637">NUNS, 31 Dec 2025</a></p></li>
+</ul>
+<p><strong>N1</strong></p>
+<ul>
+<li><p><a href="https://n1info.rs/biznis/a351189-Brnabic-Da-izgradimo-ekonomiju-na-znanju-i-inovacijama/">N1, 22 Dec 2017</a></p></li>
+<li><p><a href="https://n1info.rs/magazin/scitech/a352457-Sednica-Saveta-za-inovaciono-preduzetnistvo-i-informacione-tehnologije/">N1, 27 Dec 2017</a></p></li>
+<li><p><a href="https://n1info.rs/biznis/a417316-Brnabic-Digitalizacija-izvor-rasta-na-trzistu/">N1, 4 Sep 2018</a></p></li>
+<li><p><a href="https://n1info.rs/english/news/a532682-Belgrade-and-Beijing-to-cooperate-in-innovation-and-technology/">N1, 8 Oct 2019</a></p></li>
+<li><p><a href="https://n1info.rs/english/news/a610104-Serbias-President-talks-with-Chinese-made-humanoid-robot-Ema/">N1, 15 Jun 2020</a></p></li>
+<li><p><a href="https://n1info.rs/biznis/premijerka-izvoz-it-sektora-srbije-skoro-dve-milijarde-evra/">N1, 8 Nov 2021</a></p></li>
+<li><p><a href="https://n1info.rs/english/news/vucic-opens-national-ai-platform-data-base/">N1, 6 Dec 2021</a></p></li>
+<li><p><a href="https://n1info.rs/english/news/pm-brnabic-every-other-new-job-is-in-it-sector/">N1, 3 Oct 2022</a></p></li>
+<li><p><a href="https://n1info.rs/biznis/brnabic-srbija-da-bude-evropski-centar-za-investicije-za-vestacku-inteligenciju/">N1, 3 Jul 2023</a></p></li>
+<li><p><a href="https://n1info.rs/vesti/vucic-o-zloupotrebi-vestacke-inteligencije-na-pinku-to-ne-sme-da-se-radi/">N1, 18 Aug 2023</a></p></li>
+<li><p><a href="https://n1info.rs/biznis/naled-srbija-ulaze-100-miliona-evra-u-razvoj-vestacke-inteligencije/">N1, 22 Feb 2024</a></p></li>
+<li><p><a href="https://n1info.rs/english/news/vucevic-serbia-to-continue-investing-in-ai/">N1, 15 Jul 2024</a></p></li>
+<li><p><a href="https://n1info.rs/vesti/vucic-o-skupu-u-sava-centru-vestackom-inteligencijom-dodavali-kriminalce-i-krezube/">N1, 26 Dec 2024</a></p></li>
+<li><p><a href="https://n1info.rs/biznis/srbija-domacin-sajma-gitex-ai-serbia-2027-u-okviru-expo-izlozbe-u-beogradu/">N1, 14 Oct 2025</a></p></li>
+<li><p><a href="https://n1info.rs/biznis/vucic-najavio-najmodernije-pasose-dodjete-pred-neku-masinu-ona-ima-kao-neko-crevo-podize-se-gore-dole-da-vas-uslika-kad-treba-uradite-pasos-u-najkracem-roku/">N1, 24 Oct 2025</a></p></li>
+<li><p><a href="https://n1info.rs/english/news/vucic-furious-over-chatgpt-plans/">N1, 11 Feb 2026</a></p></li>
+<li><p><a href="https://n1info.rs/magazin/scitech/vestacku-inteligenciju-u-srbiji-koristi-47-odsto-mladih-izmedju-16-i-24-godine/">N1, 11 Feb 2026, youth AI use</a></p></li>
+<li><p><a href="https://n1info.rs/vesti/vucic-o-ai-planu-vlade-za-razvoj-drzave-pojma-nisam-imao-sta-je-vestacka-inteligencija/">N1, 12 Feb 2026</a></p></li>
+<li><p><a href="https://n1info.rs/vesti/aleksandar-vucic-vestacka-inteligencija-plan-igrokaz-vlada-srbije/">N1/Danas, 12 Feb 2026</a></p></li>
+<li><p><a href="https://n1info.rs/biznis/vestacka-inteligencija-ai-u-poljoprivredi-srbija-eu/">N1, 17 Feb 2026</a></p></li>
+<li><p><a href="https://n1info.rs/biznis/vucic-na-samitu-ai-u-indiji-srbija-odlucna-da-bude-deo-cetvrte-industrijske-revolucije/">N1, 19 Feb 2026</a></p></li>
+<li><p><a href="https://n1info.rs/biznis/jovanovic-srbija-jaca-svoju-poziciju-u-oblasti-vestacke-inteligencije-rekordan-izvoz-ai-usluga/">N1, 22 Feb 2026</a></p></li>
+<li><p><a href="https://n1info.rs/biznis/vucic-strategija-srbija-2035/">N1, 7 Mar 2026</a></p></li>
+<li><p><a href="https://n1info.rs/vesti/u-eu-radi-vise-od-3000-data-centara-srbija-ima-13/">N1, 26 Mar 2026, data centres</a></p></li>
+<li><p><a href="https://n1info.rs/biznis/talas-otkaza-u-it-sektoru-srbije/">N1, 26 Mar 2026, IT layoffs</a></p></li>
+<li><p><a href="https://n1info.rs/biznis/pks-i-orion-telekom-pokrecu-srpski-poslovni-ai-model-sa-kompanijom-nvidia/">N1, 18 May 2026</a></p></li>
+<li><p><a href="https://n1info.rs/vesti/superkompjuter-u-kragujevcu-koliko-struje-trosi-i-ko-placa-cenu-digitalne-buducnosti/">N1, 24 May 2026</a></p></li>
+<li><p><a href="https://n1info.rs/vesti/vucic-do-15-jula-pocecemo-sa-proizvodnjom-humanoidnih-robota-u-srbiji/">N1, 27 May 2026</a></p></li>
+<li><p><a href="https://n1info.rs/biznis/vucic-na-otvaranju-svetskog-kongresa-ekonomista-moramo-da-idemo-u-korak-s-inovativnim-tehnologijama-i-vestackom-inteligencijom/">N1, 22 Jun 2026, economists' congress</a></p></li>
+<li><p><a href="https://n1info.rs/english/news/vucic-chinese-ai-expert-discuss-modernizing-serbias-public-sector/">N1, 22 Jun 2026, Kai-Fu Lee</a></p></li>
+<li><p><a href="https://n1info.rs/vesti/kancelarija-za-it-zavrsena-obuka-1500-drzavnih-sluzbenika-za-upotrebu-microsoft-alata-ai/">N1, 22 Jun 2026, Copilot training</a></p></li>
+<li><p><a href="https://n1info.rs/vesti/miting-sns-vestacka-inteligencija-jelena-karleusa-reka/">N1, 28 Jun 2026</a></p></li>
+<li><p><a href="https://n1info.rs/vesti/filipovic-stevanovic-zakon-o-ai-problematicni-delovi/">N1, 30 Jun 2026</a></p></li>
+<li><p><a href="https://n1info.rs/vesti/uns-tv-hepi-oznacila-ai-spikere-u-dnu-ekrana-tokom-najave-i-odjave-vesti/">N1, 11 Jul 2026</a></p></li>
+<li><p><a href="https://n1info.rs/vesti/titolo-pozvao-srpske-privrednike-na-saradnju-sa-sad-u-razvoju-vestacke-inteligencije/">N1, 2 Sep 2026</a></p></li>
+<li><p><a href="https://n1info.rs/magazin/scitech/cadez-suvereni-klaud-temelj-za-bezbednu-primenu-ai/">N1, 25 Sep 2026</a></p></li>
+<li><p><a href="https://n1info.rs/vesti/ponos-vlast-potpisala-dve-konkurentske-ai-inicijative-americku-i-kinesku/">N1, 2 Oct 2026</a></p></li>
+<li><p><a href="https://n1info.rs/vesti/u-srbiji-omoguceno-podnosenje-zahteva-za-izdavanje-licne-karte-uz-pomoc-vestacke-inteligencije/">N1, 2 Nov 2026</a></p></li>
+<li><p><a href="https://n1info.rs/tag/vestacka-inteligencija/">N1 tag "veštačka inteligencija", p.1</a>; <a href="https://n1info.rs/tag/vestacka-inteligencija/3/">p.3</a>; <a href="https://n1info.rs/tag/vestacka-inteligencija/5/">p.5</a>; <a href="https://n1info.rs/tag/vestacka-inteligencija/10/">p.10</a>; <a href="https://n1info.rs/tag/vestacka-inteligencija/11/">p.11</a>; <a href="https://n1info.rs/tag/vestacka-inteligencija/12/">p.12</a>; <a href="https://n1info.rs/tag/vestacka-inteligencija/15/">p.15</a></p></li>
+</ul>
+<p><strong>International and other</strong></p>
+<ul>
+<li><p><a href="https://foreignpolicy.com/2019/06/18/big-brother-comes-to-belgrade-huawei-china-facial-recognition-vucic/">Foreign Policy, 18 Jun 2019</a></p></li>
+<li><p><a href="https://eualive.net/?p=12782">EUalive/Beta, 20 Mar 2026</a></p></li>
+<li><p><a href="https://europeanwesternbalkans.com/2025/04/07/doctor-who-vucics-new-pm-will-fade-into-irrelevance/">European Western Balkans, 7 Apr 2025</a></p></li>
+<li><p><a href="https://www.thestatesman.com/tag/ai-cooperation-india-serbia">The Statesman, India–Serbia AI tag</a></p></li>
+<li><p><a href="https://aitopics.org/doc/news:102201AC">AITopics, 29 Nov 2019</a></p></li>
+<li><p><a href="https://www.euaiact.com/article/2">EU AI Act, Article 2 (scope)</a></p></li>
+<li><p><a href="https://wp.oecd.ai/app/uploads/2024/12/GPAI20245-REV2.en_.pdf">OECD, GPAI(2024)5/REV2, integration of GPAI into the OECD, 2024</a></p></li>
+</ul>
+<p>The full 152-row corpus, with all 100 statement URLs, is in the accompanying file statement_corpus.csv.</p>

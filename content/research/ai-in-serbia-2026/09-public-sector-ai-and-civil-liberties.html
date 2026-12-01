@@ -1,0 +1,454 @@
+{
+  "title": "Public-sector AI and civil liberties",
+  "heading": "9 · Public-sector AI and civil liberties",
+  "chapter": 9,
+  "weight": 9,
+  "anchor": "public-sector-ai-and-civil-liberties",
+  "sections": [
+    {
+      "id": "scope-ai-proper-and-adjacent-tools",
+      "title": "Scope: AI proper and adjacent tools"
+    },
+    {
+      "id": "service-delivery-what-actually-runs",
+      "title": "Service delivery: what actually runs"
+    },
+    {
+      "id": "judiciary-diagnosis-without-deployment",
+      "title": "Judiciary: diagnosis without deployment"
+    },
+    {
+      "id": "automated-welfare-the-social-card",
+      "title": "Automated welfare: the Social Card"
+    },
+    {
+      "id": "biometric-surveillance-from-safe-city-to-findface",
+      "title": "Biometric surveillance: from Safe City to FindFace"
+    },
+    {
+      "id": "adjacent-tools-forensic-extraction-and-spyware",
+      "title": "Adjacent tools: forensic extraction and spyware"
+    },
+    {
+      "id": "information-manipulation-bots-deepfakes-and-takedowns",
+      "title": "Information manipulation: bots, deepfakes and takedowns"
+    },
+    {
+      "id": "safeguards-guidelines-commissioner-and-the-draft-ai-law",
+      "title": "Safeguards: guidelines, Commissioner and the draft AI law"
+    },
+    {
+      "id": "assessment-7",
+      "title": "Assessment"
+    },
+    {
+      "id": "sources-7",
+      "title": "Sources"
+    }
+  ]
+}
+
+<p>Serbia's best-documented public-sector AI is an eUprava chatbot with about 200,000 conversations in its first two months and over 357,000 by August 2026 (chapter 8); the rights record includes at least 14 spyware targets in 2026 (<a href="https://oecd.ai/en/dashboards/policy-initiatives/ai-egovernment-chatbots">OECD.AI</a>; <a href="https://edri.org/our-work/students-and-opposition-politicians-targeted-by-spyware-in-serbia/">EDRi</a>). That record is driven mainly by non-AI tools run by the same agencies that would operate biometric AI (inference). Generative service AI arrived after ChatGPT and remains mostly informational, with earlier service AI limited to research compute and niche tools such as parking enforcement; control technologies arrived earlier and ran on weaker legal footing (inference).</p>
+<h3 id="scope-ai-proper-and-adjacent-tools">Scope: AI proper and adjacent tools</h3>
+<p>This chapter separates two classes of technology. "AI proper" means machine-learning systems: generative chatbots, facial and licence-plate recognition, and synthetic media. "Adjacent tools" are rule-based automation (the Social Card), forensic phone extraction (Cellebrite UFED), spyware (NoviSpy, Pegasus) and human-run bot networks.</p>
+<p>The adjacent tools matter because their operators, the Ministry of Interior (MUP) and the Security Information Agency (BIA), would also run biometric AI. They show how state data powers are used under weak oversight, which is the best available predictor of AI use (inference). And the draft AI law classes benefit access and law enforcement as high-risk, while excluding security systems (<a href="https://novi.naled.rs/htdocs/Files/20943/Analiza_Nacrta_Zakona_o_VI_PPT.pdf">NALED analysis</a>).</p>
+<h3 id="service-delivery-what-actually-runs">Service delivery: what actually runs</h3>
+<p><strong>The eUprava assistant.</strong> The Office for IT and eGovernment launched an eUprava AI assistant in June 2025, using an OpenAI model (<a href="https://biznis.kurir.rs/info-biz/9698732/na-eupravi-dostupan-digitalni-asistent">Kurir</a>). A vendor case study says it runs on Rasa's CALM framework with GPT-4o hosted on Azure, covering 60 services at launch (<a href="https://info.rasa.com/hubfs/2025%20Case%20Studies/Rasa-CaseStudy-SerbiaGovernment.pdf">Rasa</a>). Phase one answers questions and routes users to services; it decides nothing (<a href="https://biznis.kurir.rs/info-biz/9698732/na-eupravi-dostupan-digitalni-asistent">Kurir</a>).</p>
+<p>World Bank officials report over 200,000 episodes in the first two months and 18% fewer inquiries to human staff (<a href="https://pubt.io/view/5E8D282B052EDB3BBA5494A1A384BB8B165EF1ED">World Bank op-ed</a>). The OECD.AI record cites nearly 200,000 conversations and a 20% contact-centre drop within two weeks (<a href="https://oecd.ai/en/dashboards/policy-initiatives/ai-egovernment-chatbots">OECD.AI</a>). In July 2026 the Office cited about 45,000 questions a month (<a href="https://www.n1info.rs/vesti/ministarstvo-za-rad-i-za-brigu-o-porodici-imaju-digitalnog-asistenta-radoslava">N1</a>), while in November Novosti reported about 10,000 conversations (<a href="https://www.novosti.rs/panorama/vesti/1668642/vestacka-inteligencija-sve-popularnija-medju-gradjanima-eupravi-vec-ostvareno-10-000-razgovora">Novosti</a>).</p>
+<p>These usage figures do not reconcile; the 10,000 probably covers only the new booking function (inference). The Office reports that 77% of users rated the assistant positively, a self-reported figure with no published method (<a href="https://www.ai.gov.rs/vest/sr/2527/jovanovic-ai-asistent-na-portalu-euprava-u-sluzbi-gradjana.php">ai.gov.rs, 6 Aug 2026</a>). No source reports accuracy or error rates. The Strategy's own baseline for satisfaction with AI-based services is "low" (<a href="https://nitra.gov.rs/images/vesti/2025/2025-01-10-link/Strategija%20razvoja%20vestacke%20inteligencije%202025-2030.pdf">AI Strategy 2025–30</a>).</p>
+<p><strong>Transactional booking.</strong> In August 2026 the Office's director promised AI booking of ID-card and passport appointments by the end of September (<a href="https://biznis.rs/vesti/srbija/srbija-ubrzava-primenu-vestacke-inteligencije-ai-uskoro-zakazuje-i-termine-za-pasose/">Biznis.rs</a>). The Office announced it live on 2 November 2026, about five weeks late (<a href="https://n1info.rs/vesti/u-srbiji-omoguceno-podnosenje-zahteva-za-izdavanje-licne-karte-uz-pomoc-vestacke-inteligencije/">N1, 2 Nov 2026</a>; <a href="https://www.novosti.rs/drustvo/vesti/1668102/novina-izdavanju-pasosa-licne-karte-srbiji-primena-novog-sistema-pocela-ovde-sve-sto-treba-znate">Novosti</a>). Users name a town and police station and receive the first free slot; processing and decisions stay with MUP (<a href="https://www.novosti.rs/panorama/vesti/1668642/vestacka-inteligencija-sve-popularnija-medju-gradjanima-eupravi-vec-ostvareno-10-000-razgovora">Novosti</a>).</p>
+<p>The Office plans to extend conversational access to more than 150 e-services (<a href="https://www.novosti.rs/drustvo/vesti/1668102/novina-izdavanju-pasosa-licne-karte-srbiji-primena-novog-sistema-pocela-ovde-sve-sto-treba-znate">Novosti</a>). Its director has stressed that humans, not AI, must take final decisions (<a href="https://biznis.rs/vesti/srbija/srbija-ubrzava-primenu-vestacke-inteligencije-ai-uskoro-zakazuje-i-termine-za-pasose/">Biznis.rs</a>).</p>
+<p><strong>Sectoral assistants.</strong> "Radoslav" launched on 22 July 2026 on the labour and family ministries' websites (<a href="https://www.n1info.rs/vesti/ministarstvo-za-rad-i-za-brigu-o-porodici-imaju-digitalnog-asistenta-radoslava">N1</a>). It explains child allowance, cash social assistance and the alimony fund, is anonymous, and makes no decisions. It runs from the Kragujevac state data centre, and no usage data has been published (<a href="https://www.n1info.rs/vesti/ministarstvo-za-rad-i-za-brigu-o-porodici-imaju-digitalnog-asistenta-radoslava">N1</a>).</p>
+<p>Assistants also run on the foreigners' portal and on "Svoj na svome," the property-registration portal (<a href="https://www.danas.rs/vesti/ekonomija/jovanovic-srbija-u-grupi-20-odsto-najspremnijih-zemalja-za-primenu-vestacke-inteligencije/">Danas</a>). The Office credits the latter with a significant role in registrations, but gives no figures (<a href="https://www.danas.rs/vesti/ekonomija/jovanovic-srbija-u-grupi-20-odsto-najspremnijih-zemalja-za-primenu-vestacke-inteligencije/">Danas</a>).</p>
+<p><strong>Tax, cadastre and health.</strong> The Tax Administration contracted an unnamed US platform at end-2025 and will create a risk-analysis sector in 2026 (<a href="https://www.danas.rs/vesti/ekonomija/direktorka-poreske-uprave-kupujemo-novi-softver-americke-proizvodnje/">Danas</a>). Its director expects machine learning to grow but did not link AI to the new system. The Republic Geodetic Authority was still only discussing AI for orthophoto processing in August 2026 (<a href="https://biznis.rs/vesti/srbija/srbija-ubrzava-primenu-vestacke-inteligencije-ai-uskoro-zakazuje-i-termine-za-pasose/">Biznis.rs</a>).</p>
+<p>This research found no evidence of operational clinical AI in public hospitals or e-Zdravlje, or of AI at the National Employment Service. The Strategy's public-sector examples are modest: a "Read to me" speech feature, Belgrade parking-enforcement vehicles, and HoloLens headsets from COVID-19 wards (<a href="https://nitra.gov.rs/images/vesti/2025/2025-01-10-link/Strategija%20razvoja%20vestacke%20inteligencije%202025-2030.pdf">AI Strategy 2025–30</a>).</p>
+<p><strong>Capacity claims.</strong> World Bank officials say over 13,000 civil servants were trained in paperless work, data and AI under the $50 million EDGE project (<a href="https://pubt.io/view/5E8D282B052EDB3BBA5494A1A384BB8B165EF1ED">World Bank op-ed</a>). A World Bank blog a month later cited over 4,000 trained in data protection and cybersecurity, and called AI chatbots pilots (<a href="https://blogs.worldbank.org/en/europeandcentralasia/five-ways-to-strengthen-trust-in-digital-government--lessons-fro">World Bank blog</a>). The Office for IT itself targeted Copilot certification for over 100 staff by March 2026 (<a href="https://biznis.rs/vesti/srbija/u-planu-prosirenje-kapaciteta-drzavnih-data-centara-na-200-mw/">Biznis.rs</a>).</p>
+<p>The Strategy's "35 AI projects" are government-funded R&amp;D projects worth just under €2.5 million, not public-sector deployments (<a href="https://nitra.gov.rs/images/vesti/2025/2025-01-10-link/Strategija%20razvoja%20vestacke%20inteligencije%202025-2030.pdf">AI Strategy 2025–30</a>). The same text lists 32 funded projects as the baseline for a 2027 target of 35. Its public-sector targets start from zero: 20 supported AI projects and 20% of employees trained by 2027.</p>
+<p>Serbia ranked sixth globally in the World Bank's GovTech Maturity Index, scoring 0.977, according to a government release (<a href="https://betabriefing.com/see-business/serbia/33519-serbia-ranks-second-in-world-banks-report-on-degree-of-digital-transformation">Beta Briefing</a>). World Bank officials describe a rise from 51st in 2020 into the top 10 (<a href="https://pubt.io/view/5E8D282B052EDB3BBA5494A1A384BB8B165EF1ED">World Bank op-ed</a>). The index covers digital-government maturity in 197 economies, including an indicator on policies for the ethical use of AI, but not AI use (<a href="https://www.worldbank.org/content/programs/govtech/en/gtmi-2025-update.html">World Bank GTMI</a>).</p>
+<div class="table-wrap"><table style="width:99%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 13%" />
+<col style="width: 16%" />
+<col style="width: 23%" />
+<col style="width: 13%" />
+</colgroup>
+<thead>
+<tr>
+<th>System</th>
+<th>Agency</th>
+<th>Since</th>
+<th>Function</th>
+<th>Evidence of use</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>eUprava AI assistant (GPT-4o via Rasa)</td>
+<td>Office for IT and eGovernment</td>
+<td>June 2025</td>
+<td>Answers questions, routes to 50–60 services</td>
+<td>About 200,000 conversations in the first two months, over 357,000 by August 2026 (Office for IT, ch. 8); 18–20% fewer contact-centre queries (reported); 77% positive user ratings (Office for IT, 6 Aug 2026)</td>
+<td><a href="https://oecd.ai/en/dashboards/policy-initiatives/ai-egovernment-chatbots">OECD.AI</a>; <a href="https://pubt.io/view/5E8D282B052EDB3BBA5494A1A384BB8B165EF1ED">World Bank op-ed</a></td>
+</tr>
+<tr>
+<td>AI booking of ID and passport appointments</td>
+<td>Office for IT; MUP</td>
+<td>2 Nov 2026</td>
+<td>Books first free slot</td>
+<td>About 10,000 conversations reported 6 Nov 2026</td>
+<td><a href="https://n1info.rs/vesti/u-srbiji-omoguceno-podnosenje-zahteva-za-izdavanje-licne-karte-uz-pomoc-vestacke-inteligencije/">N1</a>; <a href="https://www.novosti.rs/drustvo/vesti/1668102/novina-izdavanju-pasosa-licne-karte-srbiji-primena-novog-sistema-pocela-ovde-sve-sto-treba-znate">Novosti</a>; <a href="https://www.novosti.rs/panorama/vesti/1668642/vestacka-inteligencija-sve-popularnija-medju-gradjanima-eupravi-vec-ostvareno-10-000-razgovora">Novosti</a></td>
+</tr>
+<tr>
+<td>"Radoslav"</td>
+<td>Labour and family ministries</td>
+<td>22 Jul 2026</td>
+<td>Social-protection information</td>
+<td>None published</td>
+<td><a href="https://www.n1info.rs/vesti/ministarstvo-za-rad-i-za-brigu-o-porodici-imaju-digitalnog-asistenta-radoslava">N1</a></td>
+</tr>
+<tr>
+<td>Foreigners' portal and "Svoj na svome" assistants</td>
+<td>Office for IT</td>
+<td>By Mar 2026</td>
+<td>Residence, visa and property-registration information</td>
+<td>Claimed impact, no figures</td>
+<td><a href="https://www.danas.rs/vesti/ekonomija/jovanovic-srbija-u-grupi-20-odsto-najspremnijih-zemalja-za-primenu-vestacke-inteligencije/">Danas</a></td>
+</tr>
+<tr>
+<td>Tax risk-analysis platform</td>
+<td>Tax Administration</td>
+<td>Contract end-2025</td>
+<td>Risk analysis; AI not confirmed</td>
+<td>None yet</td>
+<td><a href="https://www.danas.rs/vesti/ekonomija/direktorka-poreske-uprave-kupujemo-novi-softver-americke-proizvodnje/">Danas</a></td>
+</tr>
+<tr>
+<td>Orthophoto AI</td>
+<td>Geodetic Authority with Office for IT</td>
+<td>Talks, Aug 2026</td>
+<td>Cadastre image processing</td>
+<td>None</td>
+<td><a href="https://biznis.rs/vesti/srbija/srbija-ubrzava-primenu-vestacke-inteligencije-ai-uskoro-zakazuje-i-termine-za-pasose/">Biznis.rs</a></td>
+</tr>
+<tr>
+<td>National AI Platform (supercomputers)</td>
+<td>Office for IT</td>
+<td>2021 or 2022 (sources differ)</td>
+<td>Compute for public bodies and others</td>
+<td>500+ open projects or accounts</td>
+<td><a href="https://biznis.rs/vesti/srbija/srbija-ubrzava-primenu-vestacke-inteligencije-ai-uskoro-zakazuje-i-termine-za-pasose/">Biznis.rs</a>; <a href="https://biznis.rs/vesti/srbija/u-planu-prosirenje-kapaciteta-drzavnih-data-centara-na-200-mw/">Biznis.rs</a></td>
+</tr>
+<tr>
+<td>Judicial AI</td>
+<td>Courts and prosecution</td>
+<td>None described (CoE study, May 2025)</td>
+<td>None</td>
+<td>Not applicable</td>
+<td><a href="https://rm.coe.int/stanje-i-perspektive-upotrebe-sistema-vestacke-inteligencije-u-pravosu/1680b68bd7">Council of Europe</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="judiciary-diagnosis-without-deployment">Judiciary: diagnosis without deployment</h3>
+<p>A May 2025 Council of Europe study by Đorđe Krivokapić and Andrea Nikolić describes no AI tools in use in courts or prosecution offices (<a href="https://rm.coe.int/stanje-i-perspektive-upotrebe-sistema-vestacke-inteligencije-u-pravosu/1680b68bd7">Council of Europe</a>). Its empirical base is thin: semi-structured interviews with seven organisations in September 2024. It cites a repository of over 300,000 court decisions, of which only several thousand were anonymised and analysed.</p>
+<p>The authors recommend five low-risk uses: anonymisation, case intake and allocation, help for assistants, legal search and a citizen information assistant (<a href="https://rm.coe.int/stanje-i-perspektive-upotrebe-sistema-vestacke-inteligencije-u-pravosu/1680b68bd7">Council of Europe</a>). They insist that a human takes the final decision. The report dates the AI strategy to 2024–2030, which conflicts with the adopted 2025–2030 text (<a href="https://nitra.gov.rs/images/vesti/2025/2025-01-10-link/Strategija%20razvoja%20vestacke%20inteligencije%202025-2030.pdf">AI Strategy 2025–30</a>).</p>
+<h3 id="automated-welfare-the-social-card">Automated welfare: the Social Card</h3>
+<p>Parliament adopted the Law on the Social Card in February 2021, and the digital register went live in March 2022 (<a href="https://vreme.com/en/vesti/zakon-o-socijalnoj-karti-od-loseg-gore/">Vreme</a>). It pools more than 135 data points on recipients, applicants and their relatives (<a href="https://n1info.rs/biznis/inicijativa-a11-zbog-zakona-vise-od-27-000-ljudi-izgubilo-novcanu-pomoc/">N1</a>). Article 17 lets an algorithm check eligibility and notify social-work centres to act (<a href="https://www.021.rs/info/srbija/304502/a11-podnela-inicijativu-za-ocenu-ustavnosti-zakona-o-socijalnoj-karti">021</a>).</p>
+<p>Technically this is rule-based data matching, not machine learning; Amnesty calls it a semi-automated decision process (<a href="https://www.amnesty.org/en/latest/news/2023/12/serbia-world-bank-funded-digital-welfare-system-exacerbating-poverty-especially-for-roma-and-people-with-disabilities/">Amnesty</a>). It belongs here because it automates decisions on a social right. Access to benefits is a high-risk category in the draft AI law (<a href="https://novi.naled.rs/htdocs/Files/20943/Analiza_Nacrta_Zakona_o_VI_PPT.pdf">NALED analysis</a>).</p>
+<p>Exclusions are counted by civil society, not by government. A11 reports more than 27,000 people losing cash assistance in 2022, a total that reached about 40,000 during 2023 (<a href="https://www.a11initiative.org/wp-content/uploads/2025/12/Sistem-protiv-siromasnih-izvestaj-o-stanju-ekonomskih-i-socijalnih-prava.pdf">A11 report</a>). By end-2024, nearly 60,000 people had lost beneficiary status since the register started, without a matching fall in poverty (<a href="https://n1info.rs/vesti/sistem-protiv-siromasnih-sta-pokazuje-godisnji-izvestaj-inicijative-a11/">N1</a>). No published evaluation separates wrongful exclusions from the removal of ineligible recipients or from income effects (inference).</p>
+<p>A Green-Left MP cited about 44,000 people stripped of cash assistance in October 2024 (<a href="https://nedavimobeograd.rs/jerinic-oko-44-000-ljudi-liseno-je-prava-na-novcanu-socijalnu-pomoc">Ne davimo Beograd</a>). The State Audit Institution counted over 656 million dinars spent on the system from 2022 to August 2024 (<a href="https://www.a11initiative.org/wp-content/uploads/2025/12/Sistem-protiv-siromasnih-izvestaj-o-stanju-ekonomskih-i-socijalnih-prava.pdf">A11 report</a>).</p>
+<p>Amnesty's "Trapped by Automation" (4 December 2023) found Roma and people with disabilities disproportionately affected (<a href="https://www.amnesty.org/en/documents/eur70/7443/2023/en/">Amnesty report</a>). It documented a 15-day appeal window and a three-month wait before reapplying (<a href="https://www.amnesty.org/en/latest/news/2023/12/serbia-world-bank-funded-digital-welfare-system-exacerbating-poverty-especially-for-roma-and-people-with-disabilities/">Amnesty</a>). In one case, a 20,000-dinar donation toward a daughter's funeral was counted as income.</p>
+<p>The World Bank provided technical and financial support for the registry (<a href="https://www.rferl.org/a/serbia-social-assistance-roma-amnesty-world-bank/32712625.html">RFE/RL</a>). Back in 2019, A11 and SHARE had flagged that the draft law lacked a mandatory data-protection impact assessment (<a href="https://www.a11initiative.org/wp-content/uploads/2025/04/Komentari-na-Nacrt-zakona-o-socijalnoj-karti.pdf">A11 and SHARE</a>). The Commissioner argued in 2022 that protection of the data mattered more than its volume (<a href="https://www.021.rs/info/srbija/326457/poverenik-o-zakonu-o-policiji-nije-dovoljan-pravni-osnov-postavlja-se-pitanje-neophodnosti-nadzora">021</a>).</p>
+<p>Litigation has stalled. A11 asked the Constitutional Court for review in May 2022, and 48 MPs followed in 2023 (<a href="https://www.021.rs/info/srbija/304502/a11-podnela-inicijativu-za-ocenu-ustavnosti-zakona-o-socijalnoj-karti">021</a>; <a href="https://nedavimobeograd.rs/jerinic-oko-44-000-ljudi-liseno-je-prava-na-novcanu-socijalnu-pomoc">Ne davimo Beograd</a>). No ruling had come by October 2024, and none is reported in A11's 2025 annual report.</p>
+<h3 id="biometric-surveillance-from-safe-city-to-findface">Biometric surveillance: from Safe City to FindFace</h3>
+<p>MUP signed a strategic partnership with Huawei for "Safe City" on 3 February 2017 (<a href="https://www.slobodnaevropa.org/a/poverenik-huawei-kamere-protesti-u-srbiji/31599997.html">RSE</a>). In early 2019 officials announced 1,000 cameras at 800 Belgrade locations, with facial and licence-plate recognition (<a href="https://edri.org/?p=26672">EDRi</a>). Huawei's later-deleted case study showed over 100 cameras at 60 sites (<a href="https://foreignpolicy.com/2019/06/18/big-brother-comes-to-belgrade-huawei-china-facial-recognition-vucic/">Foreign Policy</a>), some already operational (<a href="https://www.biometricupdate.com/201904/serbia-and-uruguay-deploy-chinese-biometric-and-surveillance-technology-amid-growing-controversy">Biometric Update</a>).</p>
+<p>MUP classified the procurement as confidential and said no document recorded camera locations (<a href="https://giswatch.org/node/6188">GISWatch</a>). SHARE's "Hiljade kamera" campaign answered with crowdsourced mapping (<a href="https://www.privacyinternational.org/case-study/3967/thousands-cameras-citizen-response-mass-biometric-surveillance">Privacy International</a>). By 2022 it had mapped about 2,000 cameras, mostly in Belgrade (<a href="https://www.rferl.org/amp/serbia-chinese-surveilllance-backlash-standish/32142771.html">RFE/RL</a>).</p>
+<p>The Commissioner found MUP's 2019 and 2020 impact assessments non-compliant and returned the 2023 one for supplementing. The November 2019 DPIA lacked required elements; the April 2020 one lacked a legal basis for biometric identification (<a href="https://n1info.rs/vesti/poverenik-nije-utvrdjeno-da-mup-koristi-kamere-za-prepoznavanje-lica/">N1</a>). For the April 2023 one he also recommended seeking the Ministry of Justice's opinion; an extraordinary inspection could not establish that MUP software processed biometric data.</p>
+<p>Two attempts to legalise the practice failed. A draft Law on Internal Affairs with automatic facial recognition went to a 20-day consultation in August–September 2021 (<a href="https://www.slobodnaevropa.org/a/srbija-mup-zakon-policija/31473147.html">RSE</a>). SHARE warned it would make Serbia the first European country with constant, non-selective public surveillance (<a href="https://www.intellinews.com/new-law-to-allow-mass-biometric-surveillance-of-serbian-population-221408">Intellinews</a>).</p>
+<p>That draft was withdrawn at President Vučić's request ahead of the 2022 elections (<a href="https://www.danas.rs/bbc-news-serbian/policija-i-srbija-povucen-nacrt-zakona-o-unutrasnjim-poslovima-sta-je-sve-sporno/">Danas/BBC</a>). A second draft was withdrawn on 26 December 2022, days after the Commissioner questioned its necessity (<a href="https://www.021.rs/info/srbija/326457/poverenik-o-zakonu-o-policiji-nije-dovoljan-pravni-osnov-postavlja-se-pitanje-neophodnosti-nadzora">021</a>). Commissioner Marinović held that facial recognition stays illegal until a proper framework exists (<a href="https://www.rferl.org/amp/serbia-chinese-surveilllance-backlash-standish/32142771.html">RFE/RL</a>).</p>
+<p>Official denials have been consistent. Police Director Rebić called facial-recognition claims untrue in August 2020 (<a href="https://n1info.rs/english/news/a633175-Serbian-police-chief-denies-use-of-facial-recognition-system/">N1</a>). In 2021 MUP said the system was not yet operational (<a href="https://www.slobodnaevropa.org/a/poverenik-huawei-kamere-protesti-u-srbiji/31599997.html">RSE</a>); by 2022 the feature was described as not activated (<a href="https://www.rferl.org/amp/serbia-chinese-surveilllance-backlash-standish/32142771.html">RFE/RL</a>).</p>
+<p>In May 2026 BIRN reported, citing MUP sources, that NEC's NeoFace Watch had been procured and installed and that MUP possesses NtechLab's FindFace; for FindFace it also cites a 2019 server finding by Qurium and a 2024 NtechLab post naming Serbia as a user (<a href="https://n1info.rs/vesti/dva-nova-sistema-za-prepoznavanje-lica-u-mup/">N1</a>). FindFace documentation describes tracking contacts to three degrees of connection, a vendor capability with no evidence of MUP use. MUP and the vendors did not answer BIRN, and the Commissioner's office did not answer N1 (<a href="https://n1info.rs/vesti/softveri-za-prepoznavanje-lica-mup-policija-nadzorne-kamere/">N1</a>).</p>
+<p>Biometric capability has also spread outside the police. BIRN and partners found over 30 tenders from 2022 to 2024; Novi Sad bus footage feeds software storing up to a million face profiles (<a href="https://vreme.com/drustvo/birn-pazi-mreza-masovnog-nadzora-snimaju-te-biometrijske-kamere/">Vreme</a>). Most buyers showed no trace of impact assessments.</p>
+<p>An earlier BIRN mapping counted about 8,000 CCTV cameras nationally (<a href="https://www.biometricupdate.com/202406/serbias-surveillance-systems-are-rising-amid-a-democratic-deficit-report">Biometric Update</a>).</p>
+<p>Public bodies' purchases over five years also include voice recognition, behavioural analytics and drones (<a href="https://www.privacyinternational.org/examples/5816/serbias-expanding-surveillance-network-raises-privacy-and-legal-concerns">Privacy International</a>). Camera counts differ by source because they measure different things: Huawei units, crowdsourced sightings, or all public CCTV (inference).</p>
+<p>On protests, the evidence is suggestive rather than conclusive. In December 2021 Eko straža said protesters were fined without on-site identification and suspected facial recognition (<a href="https://www.slobodnaevropa.org/a/poverenik-huawei-kamere-protesti-u-srbiji/31599997.html">RSE</a>). The Commissioner found insufficient grounds, and Huawei denied supplying such capability.</p>
+<p>In December 2025 police published a wanted-person image that citizens and a former officer suspected was AI-processed (<a href="https://vreme.com/drustvo/da-li-je-policija-koristila-ai-prilikom-potrage-za-napadacem-sa-novog-beograda/">Vreme</a>). MUP did not tell RSE whether AI was used (<a href="https://www.slobodnaevropa.org/a/srbija-vestacka-inteligencija-zakon/33639195.html">RSE</a>). This research found no public source documenting facial recognition used to identify 2024–26 protesters.</p>
+<h3 id="adjacent-tools-forensic-extraction-and-spyware">Adjacent tools: forensic extraction and spyware</h3>
+<p>These tools are not AI. They are included because they show how the security services treated citizens' data in 2024–26. The same services would operate any biometric AI (inference).</p>
+<p>Amnesty's "A Digital Prison" (16 December 2024) showed police and BIA using Cellebrite UFED to unlock phones and plant NoviSpy spyware (<a href="https://securitylab.amnesty.org/latest/2024/12/serbia-a-digital-prison-spyware-and-cellebrite-used-on-journalists-and-activists/">Amnesty Security Lab</a>). Journalist Slaviša Milanov's phone was unlocked and infected after a February 2024 arrest. Amnesty attributed NoviSpy to BIA with high confidence.</p>
+<p>On 25 December 2024 a student's phone was attacked at a Belgrade police station with a Cellebrite zero-day chain (<a href="https://securitylab.amnesty.org/latest/2025/02/cellebrite-zero-day-exploit-used-to-target-phone-of-serbian-student-activist/">Amnesty Security Lab</a>). The exploits targeted Linux USB drivers, including CVE-2024-53104. On 14 February 2025 two BIRN journalists received Pegasus links via Viber from a Telekom Srbija number (<a href="https://securitylab.amnesty.org/latest/2025/03/journalists-targeted-with-pegasus-spyware/">Amnesty Security Lab</a>).</p>
+<p>Cellebrite suspended use by "relevant customers" in Serbia on 25 February 2025 (<a href="https://www.amnesty.org/en/latest/news/2025/02/cellebrite-halts-product-use-in-serbia-following-amnesty-surveillance-report/">Amnesty</a>). Yet MUP renewed more than 30 Cellebrite licences in April 2025, valid to mid-2026 (<a href="https://sharefoundation.info/en/abuses-fail-to-dislodge-cellebrite-from-serbia/">SHARE</a>). One UFED device had been donated by Norway's foreign ministry through UNOPS.</p>
+<p>The campaign then widened. On 2 September 2026 SHARE reported at least 14 targets since January, including students, an MP and a local councillor (<a href="https://edri.org/our-work/students-and-opposition-politicians-targeted-by-spyware-in-serbia/">EDRi</a>). Citizen Lab confirmed a zero-click Pegasus infection, and Amnesty confirmed a new NoviSpy variant (<a href="https://cyberscoop.com/pegasus-novispy-variant-spyware-found-on-devices-of-serbian-activists/">CyberScoop</a>). Three infections were forensically confirmed, one Pegasus and two NoviSpy; the other 11 targets received Apple threat notifications (<a href="https://edri.org/our-work/students-and-opposition-politicians-targeted-by-spyware-in-serbia/">EDRi</a>).</p>
+<p>In October 2026, University of Belgrade Rector Vladan Đokić was confirmed as a Pegasus victim (<a href="https://europeanwesternbalkans.com/2026/10/19/rector-dokic-and-prosecutor-bajic-targeted-with-advanced-spyware/">EWB</a>). ODIHR's pre-election report cited SHARE's count of at least 14 targets (<a href="https://odihr.osce.org/sites/default/files/documents/official_documents/2026/10/SRB%20Early%20Parliamentary%202026%20Interim%20Report_09.10.2026_SRB.pdf">ODIHR</a>). Criminal complaints from the 2024 cases remain pending (<a href="https://edri.org/our-work/students-and-opposition-politicians-targeted-by-spyware-in-serbia/">EDRi</a>).</p>
+<h3 id="information-manipulation-bots-deepfakes-and-takedowns">Information manipulation: bots, deepfakes and takedowns</h3>
+<p>Coordinated inauthentic behaviour predates generative AI. In April 2020 Twitter removed 8,558 accounts that had posted over 43 million tweets backing Vučić and SNS (<a href="https://reap.fsi.stanford.edu/node/20713">Stanford IO</a>). Stanford stated that a precise link to SNS had not been established.</p>
+<p>Meta's February 2023 report tied a network to SNS's "Internet Team" and to state employees (<a href="https://about.fb.com/news/2023/02/metas-adversarial-threat-report-q4-2022/">Meta</a>). Vreme, citing Demostat, reported over 5,300 Facebook accounts, 12 groups and 1,060 Instagram accounts removed (<a href="https://vreme.com/en/vesti/naprednjacki-botovi-partisjki-sajber-vojnici-sa-drzavnom-platom/">Vreme</a>). A July 2023 leak named over 14,500 alleged SNS "bots," though its provenance cannot be verified (<a href="https://advox.globalvoices.org/2023/08/10/serbian-ruling-party-troll-farm-leak-revealed-identities-of-over-14500-bots/">Global Voices</a>).</p>
+<p>Generative AI entered pro-government media within a year of ChatGPT. In August 2023 TV Pink owner Željko Mitrović posted AI voice-cloned clips of opposition leaders Marinika Tepić and Dragan Đilas (<a href="https://n1info.rs/vesti/ssp-o-mitrovicevima-montazama-tepiceve-i-djilasa-tako-izgleda-zloupotreba-ai/">N1</a>). Pink aired such fakes in its main news bulletin on 12 and 16 August (<a href="https://www.slobodnaevropa.org/a/zloupotreba-u-javnom-prostoru-vestacka-inteligencija/32554200.html">RSE</a>).</p>
+<p>REM issued guidance on 21 August 2023, not sanctions: AI-generated programmes should carry a visible label throughout (<a href="https://n1info.rs/english/news/rem-council-issues-statement-on-ai-generated-content-on-pink-tv/">N1</a>). Đilas announced a lawsuit, and Tepić called on courts to act (<a href="https://n1info.rs/vesti/tepic-o-vestackoj-inteligenciji-na-tv-pink-fabrika-zla-sud-da-zabrani-obmanu/">N1</a>). This research found no ruling.</p>
+<p>The 2026 campaign showed continuity. TikTok disabled pro-SNS networks of 60 accounts in January and 322 in May 2026 (<a href="https://odihr.osce.org/sites/default/files/documents/official_documents/2026/10/SRB%20Early%20Parliamentary%202026%20Interim%20Report_09.10.2026_SRB.pdf">ODIHR</a>). ODIHR also noted doctored photos posted by the SNS parliamentary group leader, and that no institution oversees online campaigning.</p>
+<p>Women's groups said a video attacking Student List candidate Jovana Jemović, posted by Kraljevo's SNS mayor, was AI-generated (<a href="https://n1info.rs/english/news/womens-rights-activists-condemn-video-shaming-student-list-candidate/">N1</a>). That characterisation was not independently verified. More than 30 women's organisations condemned the content (<a href="https://odihr.osce.org/sites/default/files/documents/official_documents/2026/10/SRB%20Early%20Parliamentary%202026%20Interim%20Report_09.10.2026_SRB.pdf">ODIHR</a>).</p>
+<p>Vreme's pre-election analysis described cross-platform "pods" boosting Dodik in Bosnia and asked whether they would reappear for Vučić (<a href="https://vreme.com/vesti/drustvene-mreze-lazni-nalozi-aleksandar-vucic-izbori-2026/">Vreme</a>). In the BFMI–Clemson sample of 714 suspicious accounts, every account mentioning Dodik also mentioned Vučić or Vučević (<a href="https://n1info.rs/english/news/bfmi-warns-of-coordinated-online-manipulation-during-elections/">N1</a>). Neither piece documents AI-generated personas in Serbia.</p>
+<div class="table-wrap"><table style="width:99%;">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 23%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr>
+<th>Date</th>
+<th>Case</th>
+<th>Technology</th>
+<th>Actors</th>
+<th>Outcome</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3 Feb 2017</td>
+<td>Safe City partnership</td>
+<td>Huawei CCTV with face and plate recognition</td>
+<td>MUP, Huawei</td>
+<td>Terms confidential</td>
+<td><a href="https://www.slobodnaevropa.org/a/poverenik-huawei-kamere-protesti-u-srbiji/31599997.html">RSE</a></td>
+</tr>
+<tr>
+<td>Early 2019</td>
+<td>1,000 cameras at 800 sites announced</td>
+<td>Face and plate recognition</td>
+<td>MUP</td>
+<td>Rolled out; face recognition declared inactive</td>
+<td><a href="https://edri.org/?p=26672">EDRi</a>; <a href="https://www.rferl.org/amp/serbia-chinese-surveilllance-backlash-standish/32142771.html">RFE/RL</a></td>
+</tr>
+<tr>
+<td>Nov 2019–Apr 2023</td>
+<td>Three MUP impact assessments</td>
+<td>Biometric video surveillance</td>
+<td>MUP, Commissioner</td>
+<td>2019 and 2020 found non-compliant; 2023 returned for supplementing</td>
+<td><a href="https://n1info.rs/vesti/poverenik-nije-utvrdjeno-da-mup-koristi-kamere-za-prepoznavanje-lica/">N1</a></td>
+</tr>
+<tr>
+<td>Apr 2020</td>
+<td>Twitter takedown</td>
+<td>Inauthentic accounts</td>
+<td>Pro-Vučić network</td>
+<td>8,558 accounts removed</td>
+<td><a href="https://reap.fsi.stanford.edu/node/20713">Stanford IO</a></td>
+</tr>
+<tr>
+<td>Aug 2021–Dec 2022</td>
+<td>Two draft police laws</td>
+<td>Legal basis for facial recognition</td>
+<td>MUP, Government</td>
+<td>Both withdrawn</td>
+<td><a href="https://www.slobodnaevropa.org/a/srbija-mup-zakon-policija/31473147.html">RSE</a>; <a href="https://www.danas.rs/bbc-news-serbian/policija-i-srbija-povucen-nacrt-zakona-o-unutrasnjim-poslovima-sta-je-sve-sporno/">Danas/BBC</a></td>
+</tr>
+<tr>
+<td>Mar 2022 onward</td>
+<td>Social Card register</td>
+<td>Rule-based automated eligibility checks</td>
+<td>Labour ministry, World Bank support</td>
+<td>Nearly 60,000 lost beneficiary status by end-2024; no court ruling</td>
+<td><a href="https://www.a11initiative.org/wp-content/uploads/2025/12/Sistem-protiv-siromasnih-izvestaj-o-stanju-ekonomskih-i-socijalnih-prava.pdf">A11 report</a>; <a href="https://www.amnesty.org/en/latest/news/2023/12/serbia-world-bank-funded-digital-welfare-system-exacerbating-poverty-especially-for-roma-and-people-with-disabilities/">Amnesty</a></td>
+</tr>
+<tr>
+<td>Feb 2023</td>
+<td>Meta takedown</td>
+<td>Fake accounts</td>
+<td>SNS Internet Team, state employees</td>
+<td>About 5,300 Facebook and 1,060 Instagram accounts removed</td>
+<td><a href="https://about.fb.com/news/2023/02/metas-adversarial-threat-report-q4-2022/">Meta</a>; <a href="https://vreme.com/en/vesti/naprednjacki-botovi-partisjki-sajber-vojnici-sa-drzavnom-platom/">Vreme</a></td>
+</tr>
+<tr>
+<td>Aug 2023</td>
+<td>Pink deepfakes</td>
+<td>Voice cloning, synthetic video</td>
+<td>TV Pink, Mitrović</td>
+<td>REM guidance only</td>
+<td><a href="https://www.slobodnaevropa.org/a/zloupotreba-u-javnom-prostoru-vestacka-inteligencija/32554200.html">RSE</a>; <a href="https://n1info.rs/english/news/rem-council-issues-statement-on-ai-generated-content-on-pink-tv/">N1</a></td>
+</tr>
+<tr>
+<td>Feb–Oct 2024</td>
+<td>Journalist and activists infected</td>
+<td>Cellebrite UFED, NoviSpy</td>
+<td>Police, BIA</td>
+<td>Exposed by Amnesty, Dec 2024</td>
+<td><a href="https://securitylab.amnesty.org/latest/2024/12/serbia-a-digital-prison-spyware-and-cellebrite-used-on-journalists-and-activists/">Amnesty Security Lab</a></td>
+</tr>
+<tr>
+<td>25 Dec 2024</td>
+<td>Student's phone exploited</td>
+<td>Cellebrite zero-day chain</td>
+<td>Police station, Belgrade</td>
+<td>Cellebrite suspends customers, Feb 2025</td>
+<td><a href="https://securitylab.amnesty.org/latest/2025/02/cellebrite-zero-day-exploit-used-to-target-phone-of-serbian-student-activist/">Amnesty Security Lab</a>; <a href="https://www.amnesty.org/en/latest/news/2025/02/cellebrite-halts-product-use-in-serbia-following-amnesty-surveillance-report/">Amnesty</a></td>
+</tr>
+<tr>
+<td>14 Feb 2025</td>
+<td>BIRN journalists targeted</td>
+<td>Pegasus one-click links</td>
+<td>Likely state actor</td>
+<td>Attempts failed</td>
+<td><a href="https://securitylab.amnesty.org/latest/2025/03/journalists-targeted-with-pegasus-spyware/">Amnesty Security Lab</a></td>
+</tr>
+<tr>
+<td>Apr 2025</td>
+<td>Licence renewal</td>
+<td>30+ Cellebrite licences</td>
+<td>MUP</td>
+<td>Valid to mid-2026</td>
+<td><a href="https://sharefoundation.info/en/abuses-fail-to-dislodge-cellebrite-from-serbia/">SHARE</a></td>
+</tr>
+<tr>
+<td>2022–24</td>
+<td>Local biometric procurement</td>
+<td>Face-recognition-capable CCTV</td>
+<td>Schools, transit, hospitals</td>
+<td>30+ tenders, few impact assessments</td>
+<td><a href="https://vreme.com/drustvo/birn-pazi-mreza-masovnog-nadzora-snimaju-te-biometrijske-kamere/">Vreme</a></td>
+</tr>
+<tr>
+<td>Dec 2025</td>
+<td>Wanted-person image</td>
+<td>Suspected AI enhancement</td>
+<td>MUP</td>
+<td>Unexplained; image removed</td>
+<td><a href="https://vreme.com/drustvo/da-li-je-policija-koristila-ai-prilikom-potrage-za-napadacem-sa-novog-beograda/">Vreme</a></td>
+</tr>
+<tr>
+<td>Jan and May 2026</td>
+<td>TikTok takedowns</td>
+<td>Inauthentic accounts</td>
+<td>Pro-SNS networks</td>
+<td>60 and 322 accounts disabled</td>
+<td><a href="https://odihr.osce.org/sites/default/files/documents/official_documents/2026/10/SRB%20Early%20Parliamentary%202026%20Interim%20Report_09.10.2026_SRB.pdf">ODIHR</a></td>
+</tr>
+<tr>
+<td>28 May 2026</td>
+<td>FindFace and NeoFace at MUP</td>
+<td>Real-time facial recognition</td>
+<td>MUP, NtechLab, NEC</td>
+<td>No official response</td>
+<td><a href="https://n1info.rs/vesti/dva-nova-sistema-za-prepoznavanje-lica-u-mup/">N1</a></td>
+</tr>
+<tr>
+<td>Jan–Aug 2026</td>
+<td>At least 14 spyware targets</td>
+<td>Pegasus, NoviSpy variant</td>
+<td>Students, MP, councillor targeted</td>
+<td>3 infections forensically confirmed (1 Pegasus, 2 NoviSpy); 11 Apple threat notifications; SHARE's findings confirmed by Citizen Lab and Amnesty; attacker not named</td>
+<td><a href="https://edri.org/our-work/students-and-opposition-politicians-targeted-by-spyware-in-serbia/">EDRi</a>; <a href="https://cyberscoop.com/pegasus-novispy-variant-spyware-found-on-devices-of-serbian-activists/">CyberScoop</a></td>
+</tr>
+<tr>
+<td>Sep 2026</td>
+<td>Video on Student List candidate</td>
+<td>Allegedly AI-generated video</td>
+<td>Kraljevo SNS mayor</td>
+<td>Condemned by 30+ women's groups</td>
+<td><a href="https://n1info.rs/english/news/womens-rights-activists-condemn-video-shaming-student-list-candidate/">N1</a>; <a href="https://odihr.osce.org/sites/default/files/documents/official_documents/2026/10/SRB%20Early%20Parliamentary%202026%20Interim%20Report_09.10.2026_SRB.pdf">ODIHR</a></td>
+</tr>
+<tr>
+<td>Oct 2026</td>
+<td>Rector Đokić infected</td>
+<td>Pegasus zero-click</td>
+<td>Unattributed</td>
+<td>Confirmed by Citizen Lab with SHARE</td>
+<td><a href="https://europeanwesternbalkans.com/2026/10/19/rector-dokic-and-prosecutor-bajic-targeted-with-advanced-spyware/">EWB</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="safeguards-guidelines-commissioner-and-the-draft-ai-law">Safeguards: guidelines, Commissioner and the draft AI law</h3>
+<p>The government adopted Ethical Guidelines for trustworthy AI on 23 March 2023 (<a href="https://nitra.gov.rs/images/vesti/2025/2025-01-10-link/Strategija%20razvoja%20vestacke%20inteligencije%202025-2030.pdf">AI Strategy 2025–30</a>). They are recommendations and exempt defence and security. The Strategy's baseline for compliance reports is zero, with two due by 2027.</p>
+<p>Experts criticised the absence of security services from the high-risk list (<a href="https://www.slobodnaevropa.org/a/srbija-vestacka-inteligencija-zakon/33639195.html">RSE</a>). The guidelines did not stop the Pink deepfakes; a Partneri Srbija expert noted they were not binding (<a href="https://www.slobodnaevropa.org/a/zloupotreba-u-javnom-prostoru-vestacka-inteligencija/32554200.html">RSE</a>).</p>
+<p>The Commissioner has been the main institutional brake. His office found MUP's impact assessments non-compliant or incomplete and banned facial-recognition surveillance in some private companies (<a href="https://n1info.rs/vesti/poverenik-nije-utvrdjeno-da-mup-koristi-kamere-za-prepoznavanje-lica/">N1</a>).</p>
+<p>That brake has limits. His 2023 inspection could not establish biometric processing at MUP, which BIRN's 2026 reporting calls into question, at least for later years (inference). His office had not answered N1's questions about the new systems by publication (<a href="https://n1info.rs/vesti/softveri-za-prepoznavanje-lica-mup-policija-nadzorne-kamere/">N1</a>).</p>
+<p>The draft AI law moved slowly. In January 2026 the drafting group had not met since April 2025 (<a href="https://www.slobodnaevropa.org/a/srbija-vestacka-inteligencija-zakon/33639195.html">RSE</a>). In June 2026 NALED said the draft largely copies the EU AI Act and could pass by end-2026 (<a href="https://www.021.rs/info/srbija/445907/srbija-bi-do-kraja-godine-mogla-da-dobije-prvi-zakon-o-vestackoj-inteligenciji">021</a>).</p>
+<p>The draft bans untargeted facial scraping, crime prediction based solely on profiling, and emotion recognition at work and school (<a href="https://novi.naled.rs/htdocs/Files/20943/Analiza_Nacrta_Zakona_o_VI_PPT.pdf">NALED analysis</a>). Real-time remote biometric identification would need a court order, or approval within 24 hours in urgent cases. Public bodies would need a fundamental-rights impact assessment before deploying high-risk systems.</p>
+<p>Three gaps stand out. Military and security systems are excluded. The EU AI Act likewise excludes military, defence and national-security uses (<a href="https://www.euaiact.com/article/2">EU AI Act, Art. 2</a>); in Serbia the exclusion would cover BIA's tools, and the concern is whether the draft's "security" reaches further, for example to police systems (inference). Fines for prohibited systems are 200,000 to 2 million dinars, roughly €1,700–17,000 at about 117 dinars per euro (inference) (<a href="https://novi.naled.rs/htdocs/Files/20943/Analiza_Nacrta_Zakona_o_VI_PPT.pdf">NALED analysis</a>). Unlike the EU AI Act's fines, they are not tied to turnover. RSD 2 million is the general maximum fine for a legal entity under the Law on Misdemeanours (Art. 39) (<a href="https://www.paragraf.rs/propisi/zakon_o_prekrsajima.html">Paragraf</a>); the draft's low ceiling follows that model, not an AI-specific choice (inference).</p>
+<p>The planned AI Agency and its register would arrive only 12 months after entry into force (<a href="https://novi.naled.rs/htdocs/Files/20943/Analiza_Nacrta_Zakona_o_VI_PPT.pdf">NALED analysis</a>). The NALED summary shows no video-surveillance rules (inference from the summary), a gap the 2018 data-protection law also left open (<a href="https://giswatch.org/node/6188">GISWatch</a>).</p>
+<h3 id="assessment-7">Assessment</h3>
+<p>On service delivery, the evidence supports a narrow claim: one generative assistant, a few clones, and usage data plus a self-reported 77% positive rating, but no published evaluation. Those systems are real and reportedly cut contact-centre load by 18–20%, which counts against a purely legitimating reading. Yet headline claims are mislabelled: the "35 AI projects" are research grants, and the GovTech index measures digital-government maturity, including AI-ethics policy, not AI use.</p>
+<p>On the control side, the pattern is older and denser. It spans biometric procurement without a legal basis, two attempts to legalise it, automated welfare exclusions and repeated spyware use. Most documented harms came from adjacent, non-AI tools; the AI-proper evidence (FindFace, NeoFace) rests on BIRN reporting citing MUP sources and vendor statements, without official confirmation.</p>
+<p>For chapter 14, the state built two kinds of capability. Its documented AI proper is mostly service-side: one generative assistant with measurable use, informational and now transactional. Its documented control capability is older and mostly non-AI: cameras, phone extraction, spyware and automated welfare checks; reported facial-recognition software at MUP would move control into AI proper, but lacks official confirmation (inference). The draft AI law would close some gaps, but, like the EU AI Act, it excludes security uses, possibly more broadly than the Act, and its fines stop at the general misdemeanour ceiling for legal entities.</p>
+<h3 id="sources-7">Sources</h3>
+<ul>
+<li><p><a href="https://www.privacyinternational.org/case-study/3967/thousands-cameras-citizen-response-mass-biometric-surveillance">Thousands of cameras: a citizen response to mass biometric surveillance — Privacy International (SHARE Foundation), 25 Jun 2020</a></p></li>
+<li><p><a href="https://edri.org/?p=26672">Serbia: Unlawful facial recognition video surveillance in Belgrade — EDRi, 4 Dec 2019</a></p></li>
+<li><p><a href="https://foreignpolicy.com/2019/06/18/big-brother-comes-to-belgrade-huawei-china-facial-recognition-vucic/">Big Brother comes to Belgrade — Foreign Policy, 18 Jun 2019</a></p></li>
+<li><p><a href="https://www.rferl.org/amp/serbia-chinese-surveilllance-backlash-standish/32142771.html">Serbia's legal tug-of-war over Chinese surveillance technology (Part 1) — RFE/RL, 22 Nov 2022</a></p></li>
+<li><p><a href="https://giswatch.org/node/6188">Living under the watchful eye: facial recognition surveillance in Serbia — GISWatch 2019 (SHARE Foundation), 2019</a></p></li>
+<li><p><a href="https://www.biometricupdate.com/201904/serbia-and-uruguay-deploy-chinese-biometric-and-surveillance-technology-amid-growing-controversy">Serbia and Uruguay deploy Chinese biometric and surveillance technology — Biometric Update, 16 Apr 2019</a></p></li>
+<li><p><a href="https://www.biometricupdate.com/202406/serbias-surveillance-systems-are-rising-amid-a-democratic-deficit-report">Serbia's surveillance systems are rising amid a democratic deficit — Biometric Update, 28 Jun 2024</a></p></li>
+<li><p><a href="https://www.privacyinternational.org/examples/5816/serbias-expanding-surveillance-network-raises-privacy-and-legal-concerns">Serbia's expanding surveillance network raises privacy and legal concerns — Privacy International, 3 Mar 2026</a></p></li>
+<li><p><a href="https://rm.coe.int/stanje-i-perspektive-upotrebe-sistema-vestacke-inteligencije-u-pravosu/1680b68bd7">Stanje i perspektive upotrebe sistema veštačke inteligencije u pravosuđu — Council of Europe, May 2025</a></p></li>
+<li><p><a href="https://nitra.gov.rs/images/vesti/2025/2025-01-10-link/Strategija%20razvoja%20vestacke%20inteligencije%202025-2030.pdf">Strategija razvoja veštačke inteligencije 2025–2030 — Government of Serbia, 10 Jan 2025</a></p></li>
+<li><p><a href="https://pubt.io/view/5E8D282B052EDB3BBA5494A1A384BB8B165EF1ED">Serbia's quiet digital transformation — World Bank (via PUBT), 25 Feb 2026</a></p></li>
+<li><p><a href="https://blogs.worldbank.org/en/europeandcentralasia/five-ways-to-strengthen-trust-in-digital-government--lessons-fro">Five ways to strengthen trust in digital government: lessons from Serbia — World Bank Blogs, 19 Mar 2026</a></p></li>
+<li><p><a href="https://www.worldbank.org/content/programs/govtech/en/gtmi-2025-update.html">GovTech Maturity Index 2025 update — World Bank, Dec 2025</a></p></li>
+<li><p><a href="https://betabriefing.com/see-business/serbia/33519-serbia-ranks-second-in-world-banks-report-on-degree-of-digital-transformation">Serbia ranks second in World Bank's report on digital transformation — Beta Briefing, 22 Dec 2025</a></p></li>
+<li><p><a href="https://oecd.ai/en/dashboards/policy-initiatives/ai-egovernment-chatbots">AI eGovernment chatbots (Serbia) — OECD.AI Policy Navigator, 30 Sep 2026</a></p></li>
+<li><p><a href="https://info.rasa.com/hubfs/2025%20Case%20Studies/Rasa-CaseStudy-SerbiaGovernment.pdf">Serbia government case study — Rasa, 2025</a></p></li>
+<li><p><a href="https://biznis.kurir.rs/info-biz/9698732/na-eupravi-dostupan-digitalni-asistent">Na eUpravi dostupan digitalni asistent — Kurir, 15 Jun 2025</a></p></li>
+<li><p><a href="https://biznis.rs/vesti/srbija/srbija-ubrzava-primenu-vestacke-inteligencije-ai-uskoro-zakazuje-i-termine-za-pasose/">Srbija ubrzava primenu veštačke inteligencije — Biznis.rs, 27 Aug 2026</a></p></li>
+<li><p><a href="https://biznis.rs/vesti/srbija/u-planu-prosirenje-kapaciteta-drzavnih-data-centara-na-200-mw/">U planu proširenje kapaciteta državnih data centara na 200 MW — Biznis.rs, 4 Mar 2026</a></p></li>
+<li><p><a href="https://www.danas.rs/vesti/ekonomija/jovanovic-srbija-u-grupi-20-odsto-najspremnijih-zemalja-za-primenu-vestacke-inteligencije/">Jovanović: Srbija u grupi 20 odsto najspremnijih zemalja za primenu AI — Danas, 4 Mar 2026</a></p></li>
+<li><p><a href="https://www.n1info.rs/vesti/ministarstvo-za-rad-i-za-brigu-o-porodici-imaju-digitalnog-asistenta-radoslava">Ministarstva za rad i za brigu o porodici imaju digitalnog asistenta Radoslava — N1, 22 Jul 2026</a></p></li>
+<li><p><a href="https://www.novosti.rs/drustvo/vesti/1668102/novina-izdavanju-pasosa-licne-karte-srbiji-primena-novog-sistema-pocela-ovde-sve-sto-treba-znate">Novina u izdavanju pasoša i lične karte — Novosti, 5 Nov 2026</a></p></li>
+<li><p><a href="https://www.novosti.rs/panorama/vesti/1668642/vestacka-inteligencija-sve-popularnija-medju-gradjanima-eupravi-vec-ostvareno-10-000-razgovora">Na eUpravi već ostvareno 10.000 razgovora — Novosti, 6 Nov 2026</a></p></li>
+<li><p><a href="https://www.danas.rs/vesti/ekonomija/direktorka-poreske-uprave-kupujemo-novi-softver-americke-proizvodnje/">Direktorka Poreske uprave: Kupujemo novi softver američke proizvodnje — Danas, 3 Mar 2026</a></p></li>
+<li><p><a href="https://www.amnesty.org/en/latest/news/2023/12/serbia-world-bank-funded-digital-welfare-system-exacerbating-poverty-especially-for-roma-and-people-with-disabilities/">Serbia: World Bank-funded digital welfare system exacerbating poverty — Amnesty International, 4 Dec 2023</a></p></li>
+<li><p><a href="https://www.amnesty.org/en/documents/eur70/7443/2023/en/">Trapped by automation: poverty and discrimination in Serbia's welfare state (EUR 70/7443/2023) — Amnesty International, 4 Dec 2023</a></p></li>
+<li><p><a href="https://www.rferl.org/a/serbia-social-assistance-roma-amnesty-world-bank/32712625.html">Amnesty faults Serbia, World Bank for "stripping" vulnerable of social assistance — RFE/RL, 4 Dec 2023</a></p></li>
+<li><p><a href="https://vreme.com/en/vesti/zakon-o-socijalnoj-karti-od-loseg-gore/">Social card law: from bad to worse — Vreme, 4 Dec 2023</a></p></li>
+<li><p><a href="https://www.021.rs/info/srbija/304502/a11-podnela-inicijativu-za-ocenu-ustavnosti-zakona-o-socijalnoj-karti">A11 podnela inicijativu za ocenu ustavnosti zakona o socijalnoj karti — 021.rs, 1 May 2022</a></p></li>
+<li><p><a href="https://n1info.rs/biznis/inicijativa-a11-zbog-zakona-vise-od-27-000-ljudi-izgubilo-novcanu-pomoc/">Inicijativa A11: više od 27.000 ljudi izgubilo pravo na novčanu pomoć — N1, 27 Jul 2023</a></p></li>
+<li><p><a href="https://nedavimobeograd.rs/jerinic-oko-44-000-ljudi-liseno-je-prava-na-novcanu-socijalnu-pomoc">Jerinić: Oko 44.000 ljudi lišeno je prava na novčanu socijalnu pomoć — Ne davimo Beograd, 14 Oct 2024</a></p></li>
+<li><p><a href="https://www.a11initiative.org/wp-content/uploads/2025/04/Komentari-na-Nacrt-zakona-o-socijalnoj-karti.pdf">Komentari na Nacrt zakona o socijalnoj karti — A11 and SHARE Foundation, 5 Jul 2019</a></p></li>
+<li><p><a href="https://n1info.rs/vesti/sistem-protiv-siromasnih-sta-pokazuje-godisnji-izvestaj-inicijative-a11/">"Sistem protiv siromašnih": godišnji izveštaj Inicijative A11 — N1, 4 Jun 2025</a></p></li>
+<li><p><a href="https://www.a11initiative.org/wp-content/uploads/2025/12/Sistem-protiv-siromasnih-izvestaj-o-stanju-ekonomskih-i-socijalnih-prava.pdf">Sistem protiv siromašnih: izveštaj o stanju ekonomskih i socijalnih prava — A11 Initiative, 2025</a></p></li>
+<li><p><a href="https://www.slobodnaevropa.org/a/poverenik-huawei-kamere-protesti-u-srbiji/31599997.html">Demonstranti u Srbiji sumnjaju da su snimani Huawei opremom — RSE, 8 Dec 2021</a></p></li>
+<li><p><a href="https://www.slobodnaevropa.org/a/srbija-mup-zakon-policija/31473147.html">NGO traže moratorijum ili produženje javne rasprave o Nacrtu zakona o policiji — RSE, 22 Sep 2021</a></p></li>
+<li><p><a href="https://www.intellinews.com/new-law-to-allow-mass-biometric-surveillance-of-serbian-population-221408">New law to allow mass biometric surveillance of Serbian population — bne IntelliNews, 22 Sep 2021</a></p></li>
+<li><p><a href="https://www.danas.rs/bbc-news-serbian/policija-i-srbija-povucen-nacrt-zakona-o-unutrasnjim-poslovima-sta-je-sve-sporno/">Povučen nacrt zakona o unutrašnjim poslovima: šta je sve sporno — Danas/BBC News na srpskom, 26 Dec 2022</a></p></li>
+<li><p><a href="https://www.021.rs/info/srbija/326457/poverenik-o-zakonu-o-policiji-nije-dovoljan-pravni-osnov-postavlja-se-pitanje-neophodnosti-nadzora">Poverenik o Zakonu o policiji: nije dovoljan pravni osnov — 021.rs, 21 Dec 2022</a></p></li>
+<li><p><a href="https://n1info.rs/vesti/poverenik-nije-utvrdjeno-da-mup-koristi-kamere-za-prepoznavanje-lica/">Poverenik: nije utvrđeno da MUP koristi kamere za prepoznavanje lica — N1, 28 Sep 2023</a></p></li>
+<li><p><a href="https://n1info.rs/english/news/a633175-Serbian-police-chief-denies-use-of-facial-recognition-system/">Serbian police chief denies use of facial recognition system — N1, 25 Aug 2020</a></p></li>
+<li><p><a href="https://n1info.rs/vesti/dva-nova-sistema-za-prepoznavanje-lica-u-mup/">Dva nova sistema za prepoznavanje lica u MUP — N1 (BIRN), 28 May 2026</a></p></li>
+<li><p><a href="https://n1info.rs/vesti/softveri-za-prepoznavanje-lica-mup-policija-nadzorne-kamere/">Ruski softver za prepoznavanje lica ne prati samo nas — N1, 30 May 2026</a></p></li>
+<li><p><a href="https://vreme.com/drustvo/birn-pazi-mreza-masovnog-nadzora-snimaju-te-biometrijske-kamere/">BIRN: Pazi, mreža masovnog nadzora — Vreme, 6 Nov 2025</a></p></li>
+<li><p><a href="https://vreme.com/drustvo/da-li-je-policija-koristila-ai-prilikom-potrage-za-napadacem-sa-novog-beograda/">Da li je policija koristila AI prilikom potrage za napadačem — Vreme, 30 Dec 2025</a></p></li>
+<li><p><a href="https://securitylab.amnesty.org/latest/2024/12/serbia-a-digital-prison-spyware-and-cellebrite-used-on-journalists-and-activists/">Serbia: authorities using spyware and Cellebrite tools to hack journalists and activists — Amnesty Security Lab, 16 Dec 2024</a></p></li>
+<li><p><a href="https://securitylab.amnesty.org/latest/2025/02/cellebrite-zero-day-exploit-used-to-target-phone-of-serbian-student-activist/">Cellebrite zero-day exploit used to target phone of Serbian student activist — Amnesty Security Lab, Feb 2025</a></p></li>
+<li><p><a href="https://www.amnesty.org/en/latest/news/2025/02/cellebrite-halts-product-use-in-serbia-following-amnesty-surveillance-report/">Cellebrite halts product use in Serbia following Amnesty report — Amnesty International, 26 Feb 2025</a></p></li>
+<li><p><a href="https://securitylab.amnesty.org/latest/2025/03/journalists-targeted-with-pegasus-spyware/">Serbia: journalists targeted with Pegasus spyware — Amnesty Security Lab, 27 Mar 2025</a></p></li>
+<li><p><a href="https://sharefoundation.info/en/abuses-fail-to-dislodge-cellebrite-from-serbia/">Abuses fail to dislodge Cellebrite from Serbia — SHARE Foundation, 31 Oct 2025</a></p></li>
+<li><p><a href="https://edri.org/our-work/students-and-opposition-politicians-targeted-by-spyware-in-serbia/">14 students and opposition politicians targeted by spyware in Serbia — EDRi (SHARE Foundation), 2 Sep 2026</a></p></li>
+<li><p><a href="https://cyberscoop.com/pegasus-novispy-variant-spyware-found-on-devices-of-serbian-activists/">Pegasus, NoviSpy variant spyware found on devices of Serbian activists — CyberScoop, 2 Sep 2026</a></p></li>
+<li><p><a href="https://europeanwesternbalkans.com/2026/10/19/rector-dokic-and-prosecutor-bajic-targeted-with-advanced-spyware/">Rector Đokić and prosecutor Bajić targeted with advanced spyware — European Western Balkans, 19 Oct 2026</a></p></li>
+<li><p><a href="https://reap.fsi.stanford.edu/node/20713">Analysis of April 2020 Twitter takedowns (incl. Serbia) — Stanford Internet Observatory, 2 Apr 2020</a></p></li>
+<li><p><a href="https://about.fb.com/news/2023/02/metas-adversarial-threat-report-q4-2022/">Meta's Adversarial Threat Report, Q4 2022 — Meta, 23 Feb 2023</a></p></li>
+<li><p><a href="https://vreme.com/en/vesti/naprednjacki-botovi-partisjki-sajber-vojnici-sa-drzavnom-platom/">Naprednjački botovi: partijski sajber vojnici sa državnom platom — Vreme, 1 Mar 2023</a></p></li>
+<li><p><a href="https://advox.globalvoices.org/2023/08/10/serbian-ruling-party-troll-farm-leak-revealed-identities-of-over-14500-bots/">Serbian ruling party troll farm leak revealed identities of over 14,500 "bots" — Global Voices, 10 Aug 2023</a></p></li>
+<li><p><a href="https://n1info.rs/vesti/ssp-o-mitrovicevima-montazama-tepiceve-i-djilasa-tako-izgleda-zloupotreba-ai/">SSP o Mitrovićevim montažama Tepićeve i Đilasa — N1, 13 Aug 2023</a></p></li>
+<li><p><a href="https://n1info.rs/vesti/tepic-o-vestackoj-inteligenciji-na-tv-pink-fabrika-zla-sud-da-zabrani-obmanu/">Tepić o veštačkoj inteligenciji na TV Pink — N1, 17 Aug 2023</a></p></li>
+<li><p><a href="https://www.slobodnaevropa.org/a/zloupotreba-u-javnom-prostoru-vestacka-inteligencija/32554200.html">Može li se sprečiti zloupotreba veštačke inteligencije u javnom prostoru? — RSE, 18 Aug 2023</a></p></li>
+<li><p><a href="https://n1info.rs/english/news/rem-council-issues-statement-on-ai-generated-content-on-pink-tv/">REM Council issues statement on AI-generated content on Pink TV — N1, 21 Aug 2023</a></p></li>
+<li><p><a href="https://odihr.osce.org/sites/default/files/documents/official_documents/2026/10/SRB%20Early%20Parliamentary%202026%20Interim%20Report_09.10.2026_SRB.pdf">Interim Report, Early Parliamentary Elections 2026 — OSCE/ODIHR, 9 Oct 2026</a></p></li>
+<li><p><a href="https://n1info.rs/english/news/womens-rights-activists-condemn-video-shaming-student-list-candidate/">Women's rights activists condemn video shaming Student List candidate — N1, 23 Sep 2026</a></p></li>
+<li><p><a href="https://vreme.com/vesti/drustvene-mreze-lazni-nalozi-aleksandar-vucic-izbori-2026/">"Lažni hor": kako se veštački pumpa podrška Vučiću — Vreme, 6 Oct 2026</a></p></li>
+<li><p><a href="https://n1info.rs/english/news/bfmi-warns-of-coordinated-online-manipulation-during-elections/">BFMI warns of coordinated online manipulation during elections — N1, 8 Oct 2026</a></p></li>
+<li><p><a href="https://www.slobodnaevropa.org/a/srbija-vestacka-inteligencija-zakon/33639195.html">Srbija još uvek čeka zakon o veštačkoj inteligenciji — RSE, 4 Jan 2026</a></p></li>
+<li><p><a href="https://www.021.rs/info/srbija/445907/srbija-bi-do-kraja-godine-mogla-da-dobije-prvi-zakon-o-vestackoj-inteligenciji">Srbija bi do kraja godine mogla da dobije prvi zakon o veštačkoj inteligenciji — 021.rs, 11 Jun 2026</a></p></li>
+<li><p><a href="https://novi.naled.rs/htdocs/Files/20943/Analiza_Nacrta_Zakona_o_VI_PPT.pdf">Analiza Nacrta zakona o veštačkoj inteligenciji — NALED, 2026</a></p></li>
+<li><p><a href="https://www.ai.gov.rs/vest/sr/2527/jovanovic-ai-asistent-na-portalu-euprava-u-sluzbi-gradjana.php">Jovanović: AI asistent na portalu eUprava u službi građana — ai.gov.rs, 6 Aug 2026</a></p></li>
+<li><p><a href="https://n1info.rs/vesti/u-srbiji-omoguceno-podnosenje-zahteva-za-izdavanje-licne-karte-uz-pomoc-vestacke-inteligencije/">U Srbiji omogućeno podnošenje zahteva za izdavanje lične karte uz pomoć veštačke inteligencije — N1, 2 Nov 2026</a></p></li>
+<li><p><a href="https://www.euaiact.com/article/2">EU AI Act, Article 2: Scope — euaiact.com, accessed Nov 2026</a></p></li>
+<li><p><a href="https://www.paragraf.rs/propisi/zakon_o_prekrsajima.html">Zakon o prekršajima — Paragraf, accessed Nov 2026</a></p></li>
+</ul>

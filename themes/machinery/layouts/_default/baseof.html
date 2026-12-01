@@ -146,7 +146,31 @@
                 padding: 48px 24px;
             }
         }
+
+        @media (max-width: 600px) {
+            .header-content {
+                padding: 16px 16px;
+                gap: 12px;
+            }
+
+            .logo {
+                height: 30px;
+            }
+
+            header .social-links {
+                display: none;
+            }
+
+            nav ul {
+                gap: 16px;
+            }
+
+            main {
+                padding: 36px 16px;
+            }
+        }
     </style>
+    {{ block "head" . }}{{ end }}
 </head>
 <body>
     <header>

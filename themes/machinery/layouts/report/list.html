@@ -1,0 +1,70 @@
+{{ define "head" }}{{ partial "report-head.html" . }}{{ end }}
+
+{{ define "main" }}
+{{ $chapters := .Pages.ByWeight }}
+<div class="rp rp-landing">
+    <nav class="rp-crumbs"><a href="{{ "research/" | relURL }}">Research</a></nav>
+
+    <section class="rp-hero">
+        <img class="rp-hero-logo" src="{{ "uploads/LogoMachineryEngleski.svg" | relURL }}" alt="MACHINERY">
+        <div class="rp-kicker">Research report</div>
+        <h1 class="rp-title">{{ .Title }}</h1>
+        <p class="rp-byline">{{ .Params.byline }}</p>
+        <ul class="rp-stats">
+            <li><strong>{{ .Params.chapters }}</strong><span>Chapters</span></li>
+            <li><strong>{{ .Params.sections }}</strong><span>Sections</span></li>
+            <li><strong>{{ .Params.tables }}</strong><span>Tables</span></li>
+            <li><strong>{{ .Params.figures }}</strong><span>Figures</span></li>
+        </ul>
+        <div class="rp-actions">
+            {{ with index $chapters 0 }}<a class="rp-btn primary" href="{{ .RelPermalink }}">Start reading <span aria-hidden="true">→</span></a>{{ end }}
+            <a class="rp-btn" href="#contents">Contents</a>
+        </div>
+    </section>
+
+    <section class="rp-toc" id="contents">
+        <div class="rp-toc-head">
+            <h2>Contents</h2>
+            <div class="rp-toc-tools">
+                <button type="button" data-toc="open">Expand all</button>
+                <button type="button" data-toc="close">Collapse all</button>
+            </div>
+        </div>
+        <ol class="rp-toc-list">
+            {{ range $chapters }}
+            {{ $page := . }}
+            <li>
+                <details class="rp-toc-ch" open>
+                    <summary>
+                        <span class="rp-toc-num">{{ .Params.chapter }}</span>
+                        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+                        <span class="rp-toc-count">{{ len .Params.sections }} sections</span>
+                        <svg class="rp-toc-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6l5 5 5-5"/></svg>
+                    </summary>
+                    <ol class="rp-toc-sec">
+                        {{ range .Params.sections }}
+                        <li><a href="{{ $page.RelPermalink }}#{{ .id }}">{{ .title }}</a></li>
+                        {{ end }}
+                    </ol>
+                </details>
+            </li>
+            {{ end }}
+        </ol>
+    </section>
+</div>
+
+<script>
+(function () {
+    var all = document.querySelectorAll('.rp-toc-ch');
+    if (window.matchMedia('(max-width: 768px)').matches) {
+        all.forEach(function (d) { d.open = false; });
+    }
+    document.querySelectorAll('[data-toc]').forEach(function (b) {
+        b.addEventListener('click', function () {
+            var open = b.getAttribute('data-toc') === 'open';
+            all.forEach(function (d) { d.open = open; });
+        });
+    });
+})();
+</script>
+{{ end }}
