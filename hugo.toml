@@ -21,3 +21,8 @@ buildFuture = true  # publish upcoming (future-dated) events
     name = 'Meetups'
     url = '/meetups/'
     weight = 2
+
+# Event descriptions are written in HTML (imported from Meetup);
+# without this, Hugo strips them and pages show no description.
+[markup.goldmark.renderer]
+  unsafe = true
