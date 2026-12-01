@@ -56,6 +56,34 @@
         text-decoration: underline;
     }
 
+    .event-register {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 26px;
+        background: var(--text-primary);
+        color: #fff;
+        font-size: 16px;
+        font-weight: 600;
+        text-decoration: none;
+        border-radius: 999px;
+        transition: background 0.2s;
+    }
+
+    .event-register:hover {
+        background: #333;
+    }
+
+    .event-register-top {
+        margin: -8px 0 40px;
+    }
+
+    .event-register-bottom {
+        margin-top: 40px;
+        padding-top: 32px;
+        border-top: 1px solid var(--border);
+    }
+
     .back-link {
         display: inline-block;
         margin-bottom: 32px;
@@ -100,9 +128,21 @@
         <span>{{ .Params.venue_name }}, {{ .Params.venue_city }}</span>
         {{ with .Params.going_count }}<span>{{ . }} attendees</span>{{ end }}
     </div>
-    
+
+    {{ with .Params.registration_url }}
+    <div class="event-register-top">
+        <a class="event-register" href="{{ . }}" target="_blank" rel="noopener noreferrer">Register to attend <span aria-hidden="true">→</span></a>
+    </div>
+    {{ end }}
+
     <div class="event-detail-description">
         {{ .Content }}
     </div>
+
+    {{ with .Params.registration_url }}
+    <div class="event-register-bottom">
+        <a class="event-register" href="{{ . }}" target="_blank" rel="noopener noreferrer">Register to attend <span aria-hidden="true">→</span></a>
+    </div>
+    {{ end }}
 </div>
 {{ end }}
