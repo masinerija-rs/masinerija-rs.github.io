@@ -6,7 +6,7 @@ MAŠINERIJA (MACHINERY, МАШИНЕРИЈА) is an independent, non-profit orga
 
 ## Our Mission
 
-Our core mission is to sustain and nurture a vibrant professional community across the data science and AI landscape in Serbia, and to bring practitioner expertise to how AI shapes our society and economy. We bring together industry practitioners to:
+Our core mission is to sustain and nurture a vibrant professional community across the data science and AI landscape, and to bring practitioner expertise to how AI shapes our society and economy. We bring together industry practitioners to:
 
 - Share knowledge, expertise, and hands-on experience across disciplines
 - Organise regular events, meetups, and conferences that connect professionals and foster collaboration
