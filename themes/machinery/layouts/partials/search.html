@@ -1,0 +1,338 @@
+{{/*
+  Site search: a header button that opens a modal overlay backed by Pagefind.
+  The Pagefind index (/pagefind/) is generated after `hugo` by running
+  `npx pagefind --site public` (see .github/workflows/hugo.yml).
+  Serbian: queries are also run transliterated (Cyrillic <-> Latin) and without
+  diacritics, so "Машинерија", "Mašinerija" and "masinerija" all find the same pages.
+*/}}
+<div class="search-overlay" id="search-overlay" hidden data-pagefind-ignore="all">
+    <div class="search-backdrop" data-search-close></div>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search the site">
+        <div class="search-bar">
+            <svg class="search-bar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="search-input" placeholder="Search meetups, research, pages… / Pretraga…" autocomplete="off" spellcheck="false" aria-label="Search" aria-controls="search-results">
+            <button type="button" class="search-close" data-search-close aria-label="Close search">Esc</button>
+        </div>
+        <div class="search-status" id="search-status" aria-live="polite"></div>
+        <ol class="search-results" id="search-results" role="listbox"></ol>
+    </div>
+</div>
+
+<style>
+    .search-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        color: var(--text-primary);
+        cursor: pointer;
+        transition: background 0.2s;
+        flex-shrink: 0;
+    }
+    .search-toggle:hover,
+    .search-toggle:focus-visible { background: var(--hover-bg); }
+    .search-toggle svg { width: 20px; height: 20px; }
+
+    .search-overlay[hidden] { display: none; }
+    .search-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 10vh 16px 16px;
+    }
+    .search-backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(10, 10, 10, 0.45);
+        backdrop-filter: blur(2px);
+        -webkit-backdrop-filter: blur(2px);
+    }
+    .search-dialog {
+        position: relative;
+        width: 100%;
+        max-width: 680px;
+        max-height: 80vh;
+        display: flex;
+        flex-direction: column;
+        background: var(--bg-main);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.18);
+        overflow: hidden;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    }
+    .search-bar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--border);
+    }
+    .search-bar-icon { width: 20px; height: 20px; color: var(--text-secondary); flex-shrink: 0; }
+    #search-input {
+        flex: 1;
+        min-width: 0;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        font: inherit;
+        font-size: 17px;
+        color: var(--text-primary);
+    }
+    #search-input::-webkit-search-cancel-button { display: none; }
+    .search-close {
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--bg-alt);
+        color: var(--text-secondary);
+        font: inherit;
+        font-size: 12px;
+        padding: 3px 8px;
+        cursor: pointer;
+    }
+    .search-status {
+        padding: 10px 18px 0;
+        font-size: 13px;
+        color: var(--text-secondary);
+    }
+    .search-status:empty { display: none; }
+    .search-results {
+        list-style: none;
+        overflow-y: auto;
+        padding: 8px;
+    }
+    .search-results:empty { display: none; }
+    .search-result a {
+        display: block;
+        padding: 12px 12px;
+        border-radius: 8px;
+        text-decoration: none;
+        color: var(--text-primary);
+    }
+    .search-result a:hover,
+    .search-result.selected a { background: var(--hover-bg); }
+    .search-result-meta {
+        font-size: 12px;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+        margin-bottom: 2px;
+    }
+    .search-result-title { font-weight: 600; font-size: 16px; line-height: 1.35; }
+    .search-result-excerpt {
+        margin-top: 4px;
+        font-size: 14px;
+        line-height: 1.5;
+        color: var(--text-secondary);
+    }
+    .search-result-excerpt mark {
+        background: #fff1a8;
+        color: var(--text-primary);
+        border-radius: 2px;
+        padding: 0 1px;
+    }
+    .search-more {
+        display: block;
+        width: calc(100% - 16px);
+        margin: 0 8px 8px;
+        padding: 10px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--bg-alt);
+        font: inherit;
+        font-size: 14px;
+        color: var(--text-primary);
+        cursor: pointer;
+    }
+    .search-more:hover { background: var(--hover-bg); }
+    body.search-open { overflow: hidden; }
+
+    @media (max-width: 600px) {
+        .search-toggle { width: 32px; height: 32px; }
+        .search-overlay { padding: 0; }
+        .search-dialog { max-width: none; max-height: 100%; height: 100%; border-radius: 0; border: 0; }
+    }
+</style>
+
+<script>
+(function () {
+    var BUNDLE = {{ "pagefind/pagefind.js" | relURL }};
+    var PAGE_SIZE = 10;
+
+    var overlay = document.getElementById('search-overlay');
+    var input = document.getElementById('search-input');
+    var list = document.getElementById('search-results');
+    var status = document.getElementById('search-status');
+    var toggles = document.querySelectorAll('[data-search-open]');
+    var pagefind = null, loading = null, lastFocus = null;
+    var timer = null, seq = 0, merged = [], shown = 0, selected = -1;
+
+    // --- Serbian script / diacritic variants -------------------------------
+    var CYR = {'а':'a','б':'b','в':'v','г':'g','д':'d','ђ':'đ','е':'e','ж':'ž','з':'z','и':'i','ј':'j','к':'k','л':'l','љ':'lj','м':'m','н':'n','њ':'nj','о':'o','п':'p','р':'r','с':'s','т':'t','ћ':'ć','у':'u','ф':'f','х':'h','ц':'c','ч':'č','џ':'dž','ш':'š'};
+    var LAT = {};
+    Object.keys(CYR).forEach(function (k) { LAT[CYR[k]] = k; });
+    var FOLD = {'č':'c','ć':'c','š':'s','ž':'z','đ':'dj'};
+
+    function toLatin(s) {
+        return s.replace(/[Ѐ-ӿ]/g, function (c) { return CYR[c] !== undefined ? CYR[c] : c; });
+    }
+    function toCyrillic(s) {
+        return s.replace(/dž|lj|nj|[a-zčćšžđ]/g, function (c) { return LAT[c] !== undefined ? LAT[c] : c; });
+    }
+    function fold(s) {
+        return s.replace(/[čćšžđ]/g, function (c) { return FOLD[c]; });
+    }
+    function variants(q) {
+        q = q.toLowerCase().trim();
+        var latin = toLatin(q);
+        var out = [q, latin, fold(latin)];
+        // Only try Cyrillic when the query looks Serbian (has diacritics or was Cyrillic),
+        // or is a single word; English phrases transliterated to Cyrillic are noise.
+        if (/[Ѐ-ӿčćšžđ]/.test(q) || !/\s/.test(q)) out.push(toCyrillic(latin));
+        return out.filter(function (v, i) { return v && out.indexOf(v) === i; });
+    }
+
+    // --- Pagefind -------------------------------------------------------------
+    function load() {
+        if (pagefind) return Promise.resolve(pagefind);
+        if (!loading) {
+            loading = import(BUNDLE).then(function (pf) {
+                return pf.options({ excerptLength: 24 }).then(function () {
+                    pf.init();
+                    pagefind = pf;
+                    return pf;
+                });
+            }).catch(function (e) {
+                loading = null;
+                status.textContent = 'Search is not available on this build (the Pagefind index was not found).';
+                throw e;
+            });
+        }
+        return loading;
+    }
+
+    function run(q) {
+        var mine = ++seq;
+        if (!q.trim()) { merged = []; render(); status.textContent = ''; return; }
+        load().then(function (pf) {
+            return Promise.all(variants(q).map(function (v) { return pf.search(v); }));
+        }).then(function (all) {
+            if (mine !== seq) return;
+            var byId = {};
+            all.forEach(function (res) {
+                if (!res) return;
+                res.results.forEach(function (r) {
+                    if (!byId[r.id] || byId[r.id].score < r.score) byId[r.id] = r;
+                });
+            });
+            merged = Object.keys(byId).map(function (k) { return byId[k]; })
+                .sort(function (a, b) { return b.score - a.score; });
+            shown = 0;
+            list.innerHTML = '';
+            selected = -1;
+            status.textContent = merged.length
+                ? merged.length + (merged.length === 1 ? ' result' : ' results')
+                : 'No results for “' + q.trim() + '”';
+            more();
+        }).catch(function () {});
+    }
+
+    function esc(s) {
+        return String(s).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; });
+    }
+
+    function more() {
+        var mine = seq;
+        var slice = merged.slice(shown, shown + PAGE_SIZE);
+        shown += slice.length;
+        var btn = document.querySelector('.search-more');
+        if (btn) btn.remove();
+        Promise.all(slice.map(function (r) { return r.data(); })).then(function (items) {
+            if (mine !== seq) return;
+            items.forEach(function (d) {
+                var li = document.createElement('li');
+                li.className = 'search-result';
+                li.setAttribute('role', 'option');
+                var section = d.meta.date ? 'Meetup · ' + esc(d.meta.date)
+                    : (/\/research\//.test(d.url) ? 'Research' : '');
+                li.innerHTML = '<a href="' + esc(d.url) + '">' +
+                    (section ? '<div class="search-result-meta">' + section + '</div>' : '') +
+                    '<div class="search-result-title">' + esc(d.meta.title || d.url) + '</div>' +
+                    '<div class="search-result-excerpt">' + d.excerpt + '</div></a>';
+                list.appendChild(li);
+            });
+            if (shown < merged.length) {
+                var b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'search-more';
+                b.textContent = 'Show more results';
+                b.addEventListener('click', more);
+                list.after(b);
+            }
+        });
+    }
+
+    function render() { list.innerHTML = ''; var b = document.querySelector('.search-more'); if (b) b.remove(); }
+
+    function select(i) {
+        var items = list.querySelectorAll('.search-result');
+        if (!items.length) return;
+        selected = Math.max(0, Math.min(items.length - 1, i));
+        items.forEach(function (el, j) { el.classList.toggle('selected', j === selected); });
+        items[selected].scrollIntoView({ block: 'nearest' });
+    }
+
+    // --- Open / close -----------------------------------------------------
+    function open() {
+        if (!overlay.hidden) return;
+        lastFocus = document.activeElement;
+        overlay.hidden = false;
+        document.body.classList.add('search-open');
+        toggles.forEach(function (t) { t.setAttribute('aria-expanded', 'true'); });
+        input.focus();
+        input.select();
+        load().catch(function () {});
+    }
+    function close() {
+        if (overlay.hidden) return;
+        overlay.hidden = true;
+        document.body.classList.remove('search-open');
+        toggles.forEach(function (t) { t.setAttribute('aria-expanded', 'false'); });
+        if (lastFocus) lastFocus.focus();
+    }
+
+    toggles.forEach(function (t) { t.addEventListener('click', open); });
+    overlay.querySelectorAll('[data-search-close]').forEach(function (el) { el.addEventListener('click', close); });
+
+    input.addEventListener('input', function () {
+        clearTimeout(timer);
+        var q = input.value;
+        timer = setTimeout(function () { run(q); }, 150);
+    });
+    input.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowDown') { e.preventDefault(); select(selected + 1); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); select(selected - 1); }
+        else if (e.key === 'Enter') {
+            var items = list.querySelectorAll('.search-result a');
+            var target = items[selected >= 0 ? selected : 0];
+            if (target) { e.preventDefault(); window.location.href = target.href; }
+        }
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { close(); return; }
+        var typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) || document.activeElement.isContentEditable;
+        if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing)) {
+            e.preventDefault();
+            open();
+        }
+    });
+})();
+</script>

@@ -53,7 +53,12 @@
         nav ul {
             list-style: none;
             display: flex;
+            align-items: center;
             gap: 32px;
+        }
+
+        nav .search-item {
+            margin-left: -12px;
         }
 
         nav a {
@@ -161,8 +166,34 @@
                 display: none;
             }
 
+            /* Two rows: logo + search icon on top, the menu across the full width below */
+            .header-content {
+                position: relative;
+                flex-wrap: wrap;
+            }
+
+            .header-content > div {
+                width: 100%;
+            }
+
+            nav {
+                width: 100%;
+            }
+
             nav ul {
                 gap: 16px;
+                justify-content: space-between;
+            }
+
+            nav a {
+                white-space: nowrap;
+            }
+
+            nav .search-item {
+                position: absolute;
+                top: 15px;
+                right: 12px;
+                margin-left: 0;
             }
 
             main {
@@ -184,6 +215,7 @@
                         {{ range .Site.Menus.main }}
                         <li><a href="{{ .URL }}" {{ if $.IsMenuCurrent "main" . }}class="active"{{ end }}>{{ .Name }}</a></li>
                         {{ end }}
+                        <li class="search-item"><button type="button" class="search-toggle" data-search-open aria-label="Search" aria-haspopup="dialog" aria-expanded="false" aria-controls="search-overlay" title="Search (/)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></li>
                     </ul>
                 </nav>
                 <div class="social-links">
@@ -198,7 +230,7 @@
         </div>
     </header>
 
-    <main>
+    <main data-pagefind-body>
         {{ block "main" . }}{{ end }}
     </main>
 
@@ -215,5 +247,7 @@
             </div>
         </div>
     </footer>
+
+    {{ partial "search.html" . }}
 </body>
 </html>

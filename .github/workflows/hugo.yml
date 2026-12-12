@@ -45,6 +45,9 @@ jobs:
             --gc \
             --minify \
             --baseURL "${{ steps.pages.outputs.base_url }}/"
+      - name: Build search index with Pagefind
+        # Indexes the generated HTML into ./public/pagefind (used by the header search overlay)
+        run: npx --yes pagefind@1.6.0 --site public
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

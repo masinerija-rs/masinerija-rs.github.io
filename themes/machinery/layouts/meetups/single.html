@@ -124,7 +124,7 @@
     <h1>{{ .Title }}</h1>
     
     <div class="event-detail-meta">
-        <span>{{ .Date.Format "Jan 2, 2006" }}</span>
+        <span data-pagefind-meta="date">{{ .Date.Format "Jan 2, 2006" }}</span>
         <span>{{ .Params.venue_name }}, {{ .Params.venue_city }}</span>
         {{ with .Params.going_count }}<span>{{ . }} attendees</span>{{ end }}
     </div>

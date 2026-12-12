@@ -48,6 +48,18 @@ hugo server -D
 
 Visit http://localhost:1313
 
+`hugo server` does not build the search index, so the search overlay shows
+"Search is not available" there. To try search locally, build the site and the
+Pagefind index, then serve `public/`:
+
+```bash
+hugo --gc --minify
+npx pagefind --site public   # or: pip install 'pagefind[extended]' && python3 -m pagefind --site public
+python3 -m http.server 8090 --directory public
+```
+
+Visit http://localhost:8090 and press the search icon (or `/`, or Cmd/Ctrl+K).
+
 ## Deploy to GitHub Pages
 
 ### Option 1: GitHub Actions (Recommended — already configured)
