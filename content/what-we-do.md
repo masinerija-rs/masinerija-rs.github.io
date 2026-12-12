@@ -1,5 +1,6 @@
 ---
 title: "What we do"
+image: "/images/pages/what-we-do-infrastructure.jpg"
 ---
 
 MAŠINERIJA studies how AI is changing work, the economy, public institutions and everyday life, helps organisations govern and adopt AI responsibly, and brings practitioners' evidence into the public debate on AI. Our work runs on five tracks, delivered by working practitioners and largely pro bono.
