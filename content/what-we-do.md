@@ -22,7 +22,9 @@ The effects of AI on society are too important to be discussed only among engine
 
 ## Community events
 
-Our roots are in the practitioner community, and that is where we stay. We run the Data Science Club [meetups](/meetups/) in Belgrade and Novi Sad, the BelgradeR Meetup and R users group, technical talks and workshops, and the Machine Learning Conference with InspiraHub in Subotica/Palić. Topics range from [pre-training LLMs for Serbian](/meetups/2023-10-13-296495430/) and [speech recognition for low-resource languages](/meetups/2024-02-15-298974235/) to [debates on data careers](/meetups/2023-02-28-291815119/).
+Our roots are in the practitioner community, and that is where we stay. We run the Data Science Club [meetups](/meetups/) in Belgrade and Novi Sad, the BelgradeR Meetup and R users group, and technical talks and workshops. Topics range from [pre-training LLMs for Serbian](/meetups/2023-10-13-296495430/) and [speech recognition for low-resource languages](/meetups/2024-02-15-298974235/) to [debates on data careers](/meetups/2023-02-28-291815119/).
+
+Since 2023 we have co-organised the Machine Learning Conference with InspiraHub from Subotica. The conference is held in Subotica and Palić and combines talks with free hands-on workshops, bringing machine learning practice to an audience beyond Belgrade and Novi Sad.
 
 ## Track record
 
@@ -30,7 +32,7 @@ Since 2022 MAŠINERIJA has run about 25 public events with 20–70 attendees eac
 
 - **Dec 2026:** Panel ["AI in Serbia: The State of Affairs"](/meetups/2026-12-10-ai-in-serbia-2026/), HAOS Community Space, Belgrade, with speakers from UNDP Serbia, SHARE Foundation and Petlja Foundation
 - **Nov 2026:** Research report [*AI in Serbia 2012–2026: State, Politics and the Economy*](/research/ai-in-serbia-2026/)
-- **2023–2026:** Machine Learning Conference with InspiraHub, Subotica/Palić: talks and free hands-on workshops
+- **2023–2026:** Machine Learning Conference, co-organised with InspiraHub, Subotica/Palić: talks and free hands-on workshops
 - **Jun 2025:** AI Week workshop ["Building Trustworthy LLM Pipelines"](/meetups/2025-06-09-308115194/), ICT Hub, Belgrade
 - **Apr 2025:** [Meetup for DevsifyAI](/meetups/2025-04-22-307323956/), an open, free educational programme in data science, ML and AI
 - **2024:** Free four-session AI and prompt-engineering course with DataKolektiv, with USAID, the Digital Serbia Initiative and *Preduzmi ideju*
