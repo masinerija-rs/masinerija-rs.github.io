@@ -18,13 +18,17 @@ buildFuture = true  # publish upcoming (future-dated) events
     url = '/'
     weight = 1
   [[menu.main]]
+    name = 'What we do'
+    url = '/what-we-do/'
+    weight = 2
+  [[menu.main]]
     name = 'Meetups'
     url = '/meetups/'
-    weight = 2
+    weight = 3
   [[menu.main]]
     name = 'Research'
     url = '/research/'
-    weight = 3
+    weight = 4
 
 # Event descriptions are written in HTML (imported from Meetup);
 # without this, Hugo strips them and pages show no description.

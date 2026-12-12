@@ -1,0 +1,18 @@
+{{ define "main" }}
+<style>
+    .page { max-width: 800px; }
+    .page h1 { font-size: 32px; font-weight: 600; line-height: 1.2; margin-bottom: 24px; letter-spacing: -0.01em; }
+    .page h2 { font-size: 24px; font-weight: 600; margin-top: 48px; margin-bottom: 16px; letter-spacing: -0.01em; color: var(--text-primary); }
+    .page p, .page ul { font-size: 18px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 16px; }
+    .page ul { padding-left: 24px; }
+    .page ul li { margin-bottom: 10px; }
+    .page a { color: var(--text-primary); text-decoration: underline; text-underline-offset: 2px; }
+    .page a:hover { color: var(--text-secondary); }
+    .page strong { color: var(--text-primary); font-weight: 600; }
+    @media (max-width: 768px) { .page h1 { font-size: 28px; } .page p, .page ul { font-size: 16px; } }
+</style>
+<div class="page">
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+</div>
+{{ end }}
